@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Temple of Elemental Evil — Party Builds</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cinzel+Decorative:wght@700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="frame">
+    <header class="banner">
+      <h1>The Temple of Elemental Evil</h1>
+      <p class="subtitle">Party Builds &amp; Campaign Plans</p>
+      <nav id="party-nav" class="party-nav" aria-label="Parties"></nav>
+    </header>
+
+    <main id="app">
+      <noscript><div class="parchment">This page needs JavaScript.</div></noscript>
+    </main>
+
+    <footer class="footer">
+      <p>Fan-made planning tool. Rules assume D&amp;D 3.5 as implemented in the Steam edition (Co8/Temple+ fixes). Verify in-game.</p>
+    </footer>
+  </div>
+
+  <!-- Rules engine -->
+  <script src="js/rules.js"></script>
+  <!-- Parties: add one file per party, then register it in js/parties/index.js -->
+  <script src="js/parties/fragarach-scather.js"></script>
+  <script src="js/parties/index.js"></script>
+  <!-- App -->
+  <script src="js/app.js"></script>
+</body>
+</html>
