@@ -69,7 +69,7 @@
         <td>${esc(R.CLASSES[c.class].name)} ${cur.level}</td>
         <td><div class="xpbar" title="${cur.xp.toLocaleString("en")} / ${need ? need.toLocaleString("en") : "—"} XP"><span style="width:${pct}%"></span></div>
           <small>${cur.xp.toLocaleString("en")}${need ? " / " + need.toLocaleString("en") + " XP for level " + (cur.level + 1) : " XP"}</small></td>
-        <td>${esc(cur.equipped[0] || "")}</td></tr>`;
+        <td>${c.weaponArt ? `<img class="item-icon sm" src="${esc(c.weaponArt.src)}" alt="">` : ""}${esc(cur.equipped[0] || "")}</td></tr>`;
     }).join("");
     return `<section class="parchment snapshot">
         <h2>Where the party stands <small>${esc(snap.source)}</small></h2>
@@ -81,6 +81,29 @@
           <div><h3>Done so far</h3><ul>${(snap.progress || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
           <div><h3>Up next</h3><ul>${(snap.next || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
         </div>
+      </section>`;
+  }
+
+  function recordsHtml(party) {
+    const rec = party.records;
+    if (!rec) return "";
+    const byName = Object.fromEntries(party.characters.map((c) => [c.name, c]));
+    const card = (r) => {
+      const [top, ...rest] = r.rows;
+      const who = byName[top[0]];
+      return `<div class="record">
+          <h4>${esc(r.label)}</h4>
+          <div class="champ">
+            ${who && who.portrait ? `<img src="${esc(who.portrait.replace(".webp", "-small.webp"))}" alt="">` : ""}
+            <div><b>${esc(top[0])}</b> <span class="num">${top[1]}</span>${top[2] ? `<div class="vs">vs ${esc(top[2])}</div>` : ""}</div>
+          </div>
+          ${rest.length ? `<ol start="2">${rest.map((x) => `<li>${esc(x[0])} <span class="num">${x[1]}</span>${x[2] ? ` <small>vs ${esc(x[2])}</small>` : ""}</li>`).join("")}</ol>` : ""}
+        </div>`;
+    };
+    const group = (title, list) => list && list.length ? `<h3>${title}</h3><div class="records">${list.map(card).join("")}</div>` : "";
+    return `<section class="parchment">
+        <h2>Party records <small>${esc(rec.source)}</small></h2>
+        ${group("Combat", rec.combat)}${group("Damage", rec.damage)}${group("Misc", rec.misc)}
       </section>`;
   }
 
@@ -118,6 +141,7 @@
         ${quests.length > 1 ? `<p class="toc">Quests: ${quests.map((q) => `<a href="#/${party.id}" data-jump="${esc(q.id)}">${esc(q.title)}</a>`).join(" · ")}</p>` : ""}
       </section>
       ${snapshotHtml(party)}
+      ${recordsHtml(party)}
       ${quests.map((q) => `<div id="quest-${esc(q.id)}">${questHtml(party, q)}</div>`).join("")}`;
 
     app.querySelectorAll("a[data-jump]").forEach((a) =>
@@ -207,6 +231,10 @@
 
         <section class="parchment">
           <h3>Equipment plan</h3>
+          ${c.weaponArt || c.goalWeaponArt ? `<div class="weapon-art">
+            ${c.weaponArt ? `<figure><img class="item-icon" src="${esc(c.weaponArt.src)}" alt=""><figcaption>${esc(c.weaponArt.name)}<br><small>now</small></figcaption></figure>` : ""}
+            ${c.goalWeaponArt ? `<span class="arrow">→</span><figure><img class="item-icon" src="${esc(c.goalWeaponArt.src)}" alt=""><figcaption>${esc(c.goalWeaponArt.name)}<br><small>goal</small></figcaption></figure>` : ""}
+          </div>` : ""}
           <p><b>Weapon:</b> ${esc(c.weapon)}</p>
           <p><b>Armor:</b> ${esc(c.armor)}</p>
           <p><b>Skills:</b> ${esc(c.skills)}</p>

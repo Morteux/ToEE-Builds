@@ -17,9 +17,31 @@ window.PARTY_DATA["fragarach-scather"] = {
       "Extraplanar Chest in Ignis' pack (Marendel knows the spell).",
     ],
     next: [
-      "Wunther (9,131 XP) and Alexia (6,762 XP) are the next to level up. Alexia is a level behind, most likely from a Raise Dead (it costs a level). Guess from the XP, not confirmed.",
+      "Wunther (9,131 XP) and Alexia (6,762 XP) are the next to level up. Both died once and were raised, which cost them a level each.",
       "Yuu still uses a masterwork light crossbow. Wonnilon's Repeating Light Crossbow +1 belongs to the gnome Wonnilon, held in the Earth Temple area.",
       "Level 6 for Ignis, Yuu and Marendel at 15,000 XP.",
+    ],
+  },
+  records: {
+    source: "Party records from the in-game logbook (Ego tab), same save",
+    combat: [
+      { label: "Most kills", rows: [["Ignis", 81], ["Alexia", 60], ["Wunther", 16], ["Yuu", 11], ["Marendel", 5]] },
+      { label: "Most critical hits", rows: [["Ignis", 14], ["Alexia", 5], ["Yuu", 3], ["Wunther", 2]] },
+      { label: "Most consecutive hits", rows: [["Ignis", 61], ["Alexia", 50], ["Wunther", 8], ["Yuu", 6], ["Marendel", 3]] },
+      { label: "Most consecutive misses", rows: [["Marendel", 12], ["Alexia", 8], ["Yuu", 5], ["Ignis", 4], ["Wunther", 4]] },
+      { label: "Most deaths", rows: [["Alexia", 1], ["Wunther", 1]] },
+    ],
+    damage: [
+      { label: "Most weapon damage dealt in one attack", rows: [["Ignis", 46, "a bugbear"], ["Alexia", 40, "a gnoll"], ["Wunther", 23, "a sentinel"], ["Yuu", 19, "a gnoll"], ["Marendel", 8, "a gnoll"]] },
+      { label: "Most weapon damage taken in one attack", rows: [["Ignis", 18, "a hill giant"], ["Alexia", 17, "the Behemoth Kingfrog"], ["Wunther", 16, "Gremag"], ["Yuu", 14, "a giant gar"], ["Marendel", 13, "a bugbear"]] },
+      { label: "Most spell damage dealt in one attack", rows: [["Marendel", 16, "a lizard man"]] },
+      { label: "Most spell damage taken in one attack", rows: [["Marendel", 8, "Lareth"], ["Alexia", 8, "a skeleton priest"], ["Ignis", 7, "a skeleton priest"], ["Wunther", 4, "a skeleton priest"], ["Yuu", 3, "Lareth"]] },
+    ],
+    misc: [
+      { label: "Traps disarmed", rows: [["Yuu", 1]] },
+      { label: "Bluff uses", rows: [["Ignis", 14]] },
+      { label: "Gather Information uses", rows: [["Ignis", 10]] },
+      { label: "Intimidate uses", rows: [["Ignis", 2]] },
     ],
   },
   summary:
@@ -106,6 +128,7 @@ window.PARTY_DATA["fragarach-scather"] = {
     {
       id: "ignis",
       portrait: "img/portraits/ignis.webp",
+      weaponArt: { src: "img/items/fragarach.webp", name: "Fragarach" },
       current: {
         level: 5, xp: 12387,
         equipped: ["Fragarach", "Masterwork Metal Tower Shield", "Prince Thrommel's Plate Armor", "Gold Plumed Helm",
@@ -146,13 +169,14 @@ window.PARTY_DATA["fragarach-scather"] = {
     {
       id: "alexia",
       portrait: "img/portraits/alexia.webp",
+      weaponArt: { src: "img/items/scather.webp", name: "Scather" },
       current: {
         level: 4, xp: 6762,
         equipped: ["Scather", "Steel Shield +2", "Purple Elven Chain", "Great Helm", "Silver Plate Boots",
           "Gloves of Dexterity +2", "Air Temple Ivory Robes", "Ring of Protection +1"],
         pack: ["Healer's Kit", "7 Cure Light Wounds potions", "2 Cure Serious Wounds potions", "Cure Moderate Wounds potion"],
         skills: "Concentration 7, Diplomacy 7, Heal 7, Spellcraft 7",
-        note: "One level behind the others. Most likely a Raise Dead (it costs a level); not confirmed.",
+        note: "Died once and was raised, which cost her a level. That's why she is behind the others.",
       },
       name: "Alexia",
       race: "human",
@@ -193,6 +217,7 @@ window.PARTY_DATA["fragarach-scather"] = {
     {
       id: "yuu",
       portrait: "img/portraits/yuu.webp",
+      weaponArt: { src: "img/items/mw-light-crossbow.webp", name: "Masterwork Light Crossbow" },
       current: {
         level: 5, xp: 12417,
         equipped: ["Masterwork Light Crossbow", "Quarrel of Bolts (246)", "Mithral Shirt", "Cloak of Elvenkind",
@@ -207,6 +232,7 @@ window.PARTY_DATA["fragarach-scather"] = {
       alignment: "Chaotic Good",
       deity: "Olidammara",
       role: "Traps, locks & ranged sneak attacks",
+      goalWeaponArt: { src: "img/items/wonnilon-crossbow.webp", name: "Wonnilon's Repeating Light Crossbow +1" },
       weapon: "Wonnilon's Repeating Light Crossbow +1 (Exotic Weapon Proficiency already taken). Masterwork light crossbow until then.",
       armor: "Mithral Shirt + Cloak of Elvenkind (both in the save).",
       base: { str: 15, dex: 18, con: 18, int: 16, wis: 13, cha: 9 },
@@ -233,6 +259,7 @@ window.PARTY_DATA["fragarach-scather"] = {
     {
       id: "marendel",
       portrait: "img/portraits/marendel.webp",
+      weaponArt: { src: "img/items/light-crossbow.webp", name: "Light Crossbow" },
       current: {
         level: 5, xp: 11417,
         equipped: ["Light Crossbow", "Quarrel of Bolts (111)", "Black Farmer Garb", "Black Wizard Hat", "Black Leather Boots",
@@ -285,12 +312,14 @@ window.PARTY_DATA["fragarach-scather"] = {
     {
       id: "wunther",
       portrait: "img/portraits/wunther.webp",
+      weaponArt: { src: "img/items/warhammer.webp", name: "Warhammer" },
       current: {
         level: 4, xp: 9131,
         equipped: ["Warhammer", "Wooden Elvish Shield", "Moon-Ivy Armor", "Druidic Helm", "Chainmail Boots",
           "Gloves of Dexterity +2", "Earth Temple Brown Robes", "Lareth's Ring of Freedom of Movement", "Ring of Protection +1"],
         pack: ["Spyglass", "3 Cure Light Wounds potions", "2 Cure Serious Wounds potions"],
         skills: "Concentration 7, Heal 4, Listen 4, Spot 3, Survival 3",
+        note: "Died once and was raised, which cost him a level. That's why he is behind the others.",
       },
       name: "Wunther",
       race: "dwarf",
