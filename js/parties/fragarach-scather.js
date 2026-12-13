@@ -6,6 +6,22 @@ window.PARTY_DATA["fragarach-scather"] = {
   save: "Aventura (module ToEESteam)",
   partyAlignment: "Chaotic Good",
   levelCap: 10,
+  snapshot: {
+    source: "Save slot 81, read on 13 Dec 2026 (party in Hommlet)",
+    nextLevelXp: { 5: 10000, 6: 15000, 7: 21000 },
+    progress: [
+      "Moathouse cleared and Lareth defeated (his plate boots and Ring of Freedom of Movement are on the party).",
+      "Nulb, Imeryd's Run, Emridy Meadows, Deklo Grove and Hickory Branch visited.",
+      "Temple explored down to Dungeon Level 4. Robes of all four elemental temples collected.",
+      "Thrommel rescued and his reward delivered: Ignis wields Fragarach and wears Prince Thrommel's Plate Armor, Alexia wields Scather.",
+      "Extraplanar Chest in Ignis' pack (Marendel knows the spell).",
+    ],
+    next: [
+      "Wunther (9,131 XP) and Alexia (6,762 XP) are the next to level up. Alexia is a level behind, most likely from a Raise Dead (it costs a level). Guess from the XP, not confirmed.",
+      "Yuu still uses a masterwork light crossbow. Wonnilon's Repeating Light Crossbow +1 belongs to the gnome Wonnilon, held in the Earth Temple area.",
+      "Level 6 for Ignis, Yuu and Marendel at 15,000 XP.",
+    ],
+  },
   summary:
     "Five Hommlet adventurers of Kord, Boccob, Olidammara and Moradin. Two front-line sword wielders " +
     "(Ignis and Alexia) built to carry Fragarach and Scather, backed by a generalist wizard, a ranged " +
@@ -14,6 +30,8 @@ window.PARTY_DATA["fragarach-scather"] = {
   quests: [
   {
     id: "opening",
+    status: "done",
+    statusNote: "Done: Lareth's gear is on the party and Nulb is unlocked.",
     title: "Opening route: Furnok's ring → Moathouse cave → Lareth",
     intro:
       "Fastest safe start for a level 1 party: get a Ring of Invisibility in Hommlet, scout the Moathouse " +
@@ -49,6 +67,8 @@ window.PARTY_DATA["fragarach-scather"] = {
   },
   {
     id: "swords",
+    status: "done",
+    statusNote: "Done: Ignis wields Fragarach and Alexia wields Scather in the latest save.",
     title: "The Swords of Answering: Fragarach & Scather",
     intro:
       "Prince Thrommel of Furyondy carries Fragarach. Rescue him, keep his sword, then bring him back to life " +
@@ -85,6 +105,16 @@ window.PARTY_DATA["fragarach-scather"] = {
   characters: [
     {
       id: "ignis",
+      portrait: "img/portraits/ignis.webp",
+      current: {
+        level: 5, xp: 12387,
+        equipped: ["Fragarach", "Masterwork Metal Tower Shield", "Prince Thrommel's Plate Armor", "Gold Plumed Helm",
+          "Amulet of Proof against Detection and Location", "Chainmail Gloves", "Lareth's Plate Boots",
+          "Fire Temple Crimson Robes", "Ring of Invisibility", "Ring of Protection +1", "Thieves' Tools"],
+        pack: ["Extraplanar Chest Miniature", "Temple Map", "Green Elven Chain", "Chain Devil Helm",
+          "Lady's Ring inscribed \"From Jay\"", "5 Cure Light Wounds potions", "3 Cure Serious Wounds potions"],
+        skills: "Intimidate 8, Diplomacy 4, Gather Information 4, Sense Motive 4",
+      },
       name: "Ignis",
       leader: true,
       race: "human",
@@ -92,13 +122,13 @@ window.PARTY_DATA["fragarach-scather"] = {
       alignment: "Chaotic Good",
       deity: "Kord",
       role: "Main tank & damage — Fragarach",
-      weapon: "Fragarach (bastard sword, two-handed for Power Attack). Before it: masterwork bastard sword.",
-      armor: "Heaviest available: banded → full plate. Shield only if you go one-handed.",
+      weapon: "Fragarach (bastard sword). Two-handed gives the most out of Power Attack; the save has it one-handed with a tower shield (the tower shield costs -2 to attack).",
+      armor: "Prince Thrommel's Plate Armor (from the Thrommel reward). Shield only if you go one-handed.",
       base: { str: 18, dex: 16, con: 16, int: 12, wis: 12, cha: 14 },
       levels: [
-        { feats: ["Exotic Weapon Proficiency (Bastard Sword)", "Power Attack", "Cleave"], note: "Already taken in the save." },
+        { feats: ["Exotic Weapon Proficiency (Bastard Sword)", "Power Attack", "Cleave"], note: "Taken in the save." },
         { feats: ["Weapon Focus (Bastard Sword)"] },
-        { feats: ["Dodge"] },
+        { feats: ["Combat Reflexes"], note: "Taken in the save (the plan had Dodge)." },
         { ability: "str", feats: ["Weapon Specialization (Bastard Sword)"] },
         {},
         { feats: ["Great Cleave", "Improved Initiative"] },
@@ -115,14 +145,23 @@ window.PARTY_DATA["fragarach-scather"] = {
     },
     {
       id: "alexia",
+      portrait: "img/portraits/alexia.webp",
+      current: {
+        level: 4, xp: 6762,
+        equipped: ["Scather", "Steel Shield +2", "Purple Elven Chain", "Great Helm", "Silver Plate Boots",
+          "Gloves of Dexterity +2", "Air Temple Ivory Robes", "Ring of Protection +1"],
+        pack: ["Healer's Kit", "7 Cure Light Wounds potions", "2 Cure Serious Wounds potions", "Cure Moderate Wounds potion"],
+        skills: "Concentration 7, Diplomacy 7, Heal 7, Spellcraft 7",
+        note: "One level behind the others. Most likely a Raise Dead (it costs a level); not confirmed.",
+      },
       name: "Alexia",
       race: "human",
       class: "cleric",
       alignment: "Chaotic Good",
       deity: "Kord",
       role: "Battle cleric & healer — Scather",
-      weapon: "Scather (bastard sword). Before it: morningstar or heavy mace (simple, no penalty).",
-      armor: "Full plate + heavy shield once she wields Scather one-handed.",
+      weapon: "Scather (bastard sword), one-handed with a shield.",
+      armor: "Purple Elven Chain + Steel Shield +2 in the save. Upgrade to full plate when you find one.",
       domains: "Good + Luck (Luck: once per day reroll)",
       base: { str: 16, dex: 14, con: 14, int: 13, wis: 18, cha: 12 },
       levels: [
@@ -153,14 +192,23 @@ window.PARTY_DATA["fragarach-scather"] = {
     },
     {
       id: "yuu",
+      portrait: "img/portraits/yuu.webp",
+      current: {
+        level: 5, xp: 12417,
+        equipped: ["Masterwork Light Crossbow", "Quarrel of Bolts (246)", "Mithral Shirt", "Cloak of Elvenkind",
+          "Gloves of Dexterity +4", "Eyeglasses", "Black Leather Boots", "Ring of Invisibility", "Ring of Protection +1",
+          "Masterwork Thieves' Tools"],
+        pack: ["Wakizashi +1", "Dagger +2", "Jaunty Hat", "3 Cure Light Wounds potions", "3 Cure Serious Wounds potions"],
+        skills: "8 ranks each in Bluff, Disable Device, Gather Information, Hide, Listen, Move Silently, Open Lock, Sleight of Hand, Search, Spot, Tumble",
+      },
       name: "Yuu",
       race: "halfling",
       class: "rogue",
-      alignment: "Chaotic Neutral",
+      alignment: "Chaotic Good",
       deity: "Olidammara",
       role: "Traps, locks & ranged sneak attacks",
-      weapon: "Wonnilon's repeating crossbow (needs Exotic Weapon Proficiency). Light crossbow until then.",
-      armor: "Leather → mithral chain shirt.",
+      weapon: "Wonnilon's Repeating Light Crossbow +1 (Exotic Weapon Proficiency already taken). Masterwork light crossbow until then.",
+      armor: "Mithral Shirt + Cloak of Elvenkind (both in the save).",
       base: { str: 15, dex: 18, con: 18, int: 16, wis: 13, cha: 9 },
       levels: [
         { feats: ["Point Blank Shot"], features: ["Sneak Attack +1d6", "Trapfinding"] },
@@ -184,6 +232,22 @@ window.PARTY_DATA["fragarach-scather"] = {
     },
     {
       id: "marendel",
+      portrait: "img/portraits/marendel.webp",
+      current: {
+        level: 5, xp: 11417,
+        equipped: ["Light Crossbow", "Quarrel of Bolts (111)", "Black Farmer Garb", "Black Wizard Hat", "Black Leather Boots",
+          "Black Leather Gloves", "Water Temple Moss-Green Robes", "Gnome Ring", "Ring of Protection +1"],
+        pack: ["Scholar's Kit", "Scrolls: Raise Dead, Heal, Mage Armor, Cure Critical/Serious/Moderate/Light/Minor Wounds",
+          "2 Cure Light Wounds potions", "Cure Serious Wounds potion"],
+        skills: "Concentration 8, Spellcraft 8, Bluff 4, Listen 4, Search 4, Spot 4",
+        spellbook: [
+          "0: Acid Splash, Daze, Detect Magic, Disrupt Undead, Flare, Open/Close, Ray of Frost, Read Magic, Resistance",
+          "1: Charm Person, Chill Touch, Detect Secret Doors, Grease, Identify, Mage Armor, Magic Missile, Protection from Evil, Ray of Enfeeblement, Shield, Shocking Grasp, Sleep",
+          "2: Bear's Endurance, Blur, Bull's Strength, Cat's Grace, Fox's Cunning, Glitterdust, Invisibility, Knock, Melf's Acid Arrow, Mirror Image, Summon Monster II, Web",
+          "3: Blink, Dispel Magic, Fireball, Lightning Bolt, Rage, Stinking Cloud",
+          "4–5 (in the book, not castable yet): Animate Dead, Remove Curse, Extraplanar Chest",
+        ],
+      },
       name: "Marendel",
       race: "elf",
       class: "wizard",
@@ -196,14 +260,14 @@ window.PARTY_DATA["fragarach-scather"] = {
       levels: [
         { feats: ["Improved Initiative"], features: ["Scribe Scroll", "Summon familiar"] },
         {},
-        { feats: ["Spell Focus (Conjuration)"], note: "Web, Glitterdust, Stinking Cloud, Cloudkill." },
+        { feats: ["Craft Wondrous Item"], note: "Taken in the save (the plan had Spell Focus here)." },
         { ability: "int" },
-        { feats: ["Craft Wand"], note: "Wizard bonus feat." },
-        { feats: ["Craft Magic Arms and Armor"], note: "Upgrade Ignis' and Alexia's gear." },
+        { feats: ["Craft Magic Arms and Armor"], note: "Wizard bonus feat. Taken in the save: upgrade Ignis' and Alexia's gear." },
+        { feats: ["Spell Focus (Conjuration)"], note: "Web, Glitterdust, Stinking Cloud, Cloudkill." },
         {},
         { ability: "int" },
         { feats: ["Spell Penetration"] },
-        { feats: ["Empower Spell"], note: "Wizard bonus feat." },
+        { feats: ["Craft Wand"], note: "Wizard bonus feat (Empower Spell if you don't want wands)." },
       ],
       spells: [
         { level: 1, list: "Sleep, Grease, Magic Missile, Mage Armor, Shield (already known); add Color Spray, Enlarge Person" },
@@ -220,6 +284,14 @@ window.PARTY_DATA["fragarach-scather"] = {
     },
     {
       id: "wunther",
+      portrait: "img/portraits/wunther.webp",
+      current: {
+        level: 4, xp: 9131,
+        equipped: ["Warhammer", "Wooden Elvish Shield", "Moon-Ivy Armor", "Druidic Helm", "Chainmail Boots",
+          "Gloves of Dexterity +2", "Earth Temple Brown Robes", "Lareth's Ring of Freedom of Movement", "Ring of Protection +1"],
+        pack: ["Spyglass", "3 Cure Light Wounds potions", "2 Cure Serious Wounds potions"],
+        skills: "Concentration 7, Heal 4, Listen 4, Spot 3, Survival 3",
+      },
       name: "Wunther",
       race: "dwarf",
       class: "druid",

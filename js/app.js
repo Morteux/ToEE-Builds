@@ -26,7 +26,9 @@
   function portrait(c, party, active) {
     const cls = R.CLASSES[c.class];
     return `<a class="portrait ${active ? "active" : ""}" href="#/${party.id}/${c.id}" title="${esc(c.name)}">
-      <span class="glyph">${CLASS_GLYPH[c.class] || "●"}</span>
+      ${c.portrait
+        ? `<span class="frame-img"><img src="${esc(c.portrait)}" alt="" loading="lazy"></span>`
+        : `<span class="glyph">${CLASS_GLYPH[c.class] || "●"}</span>`}
       <span class="pname">${esc(c.name)}${c.leader ? " ♛" : ""}</span>
       <span class="pclass">${esc(R.RACES[c.race].name)} ${esc(cls.name)}</span>
     </a>`;
@@ -39,8 +41,10 @@
 
   function questHtml(party, g) {
     const done = loadDone(party, g);
-    return `<section class="parchment quest">
-        <h2>${esc(g.title)}</h2>
+    const isDone = g.status === "done";
+    return `<section class="parchment quest ${isDone ? "is-done" : ""}">
+        <h2>${esc(g.title)}${isDone ? ` <span class="badge">Done</span>` : ""}</h2>
+        ${g.statusNote ? `<p class="status-note">${esc(g.statusNote)}</p>` : ""}
         <p>${esc(g.intro)}</p>
         <ol class="steps">${g.steps.map((s, i) => `
           <li class="${done.includes(i) ? "done" : ""}">
@@ -50,6 +54,48 @@
           </li>`).join("")}
         </ol>
         ${g.warnings && g.warnings.length ? `<div class="warning"><h3>Beware</h3><ul>${g.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
+      </section>`;
+  }
+
+  function snapshotHtml(party) {
+    const snap = party.snapshot;
+    if (!snap) return "";
+    const nxt = snap.nextLevelXp || {};
+    const rows = party.characters.filter((c) => c.current).map((c) => {
+      const cur = c.current;
+      const need = nxt[cur.level + 1];
+      const pct = need ? Math.min(100, Math.round((cur.xp / need) * 100)) : 100;
+      return `<tr><td><a href="#/${party.id}/${c.id}">${esc(c.name)}</a></td>
+        <td>${esc(R.CLASSES[c.class].name)} ${cur.level}</td>
+        <td><div class="xpbar" title="${cur.xp.toLocaleString("en")} / ${need ? need.toLocaleString("en") : "—"} XP"><span style="width:${pct}%"></span></div>
+          <small>${cur.xp.toLocaleString("en")}${need ? " / " + need.toLocaleString("en") + " XP for level " + (cur.level + 1) : " XP"}</small></td>
+        <td>${esc(cur.equipped[0] || "")}</td></tr>`;
+    }).join("");
+    return `<section class="parchment snapshot">
+        <h2>Where the party stands <small>${esc(snap.source)}</small></h2>
+        <table class="ledger">
+          <thead><tr><th>Name</th><th>Level</th><th>Experience</th><th>Main weapon</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <div class="cols">
+          <div><h3>Done so far</h3><ul>${(snap.progress || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+          <div><h3>Up next</h3><ul>${(snap.next || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+        </div>
+      </section>`;
+  }
+
+  function currentHtml(c) {
+    const cur = c.current;
+    if (!cur) return "";
+    return `<section class="parchment wide current-state">
+        <h3>In the save now <small>level ${cur.level} · ${cur.xp.toLocaleString("en")} XP</small></h3>
+        <div class="cols">
+          <div><h4>Equipped</h4><ul class="gear">${cur.equipped.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+          <div><h4>In the pack</h4><ul class="gear">${cur.pack.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+        </div>
+        <p><b>Skill ranks:</b> ${esc(cur.skills)}</p>
+        ${cur.spellbook ? `<h4>Spellbook</h4><ul class="gear">${cur.spellbook.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+        ${cur.note ? `<p class="note">${esc(cur.note)}</p>` : ""}
       </section>`;
   }
 
@@ -71,6 +117,7 @@
         </table>
         ${quests.length > 1 ? `<p class="toc">Quests: ${quests.map((q) => `<a href="#/${party.id}" data-jump="${esc(q.id)}">${esc(q.title)}</a>`).join(" · ")}</p>` : ""}
       </section>
+      ${snapshotHtml(party)}
       ${quests.map((q) => `<div id="quest-${esc(q.id)}">${questHtml(party, q)}</div>`).join("")}`;
 
     app.querySelectorAll("a[data-jump]").forEach((a) =>
@@ -93,7 +140,7 @@
 
   function renderCharacter(party, c, lvlParam) {
     const max = c.levels.length;
-    const lvl = Math.min(Math.max(lvlParam || max, 1), max);
+    const lvl = Math.min(Math.max(lvlParam || (c.current && c.current.level) || max, 1), max);
     const s = R.snapshot(c, lvl);
     const cls = R.CLASSES[c.class];
     const race = R.RACES[c.race];
@@ -116,8 +163,9 @@
       if (e.ability) bits.push(`<span class="tag ability">+1 ${R.ABILITY_NAMES[e.ability]}</span>`);
       (e.feats || []).forEach((f) => bits.push(`<span class="tag feat">${esc(f)}</span>`));
       (e.features || []).forEach((f) => bits.push(`<span class="tag feature">${esc(f)}</span>`));
-      return `<tr class="${n <= lvl ? "reached" : "future"} ${n === lvl ? "current" : ""}">
-        <td class="lv"><a href="#/${party.id}/${c.id}?lvl=${n}">${n}</a></td>
+      const saveLvl = c.current && c.current.level === n;
+      return `<tr class="${n <= lvl ? "reached" : "future"} ${n === lvl ? "current" : ""} ${saveLvl ? "in-save" : ""}">
+        <td class="lv"><a href="#/${party.id}/${c.id}?lvl=${n}">${n}</a>${saveLvl ? `<span class="here" title="Level in the latest save">save</span>` : ""}</td>
         <td>${bits.join(" ") || "<span class='muted'>—</span>"}${e.note ? `<div class="note">${esc(e.note)}</div>` : ""}</td>
       </tr>`;
     }).join("");
@@ -133,6 +181,7 @@
       <p class="crumb"><a href="#/${party.id}">← ${esc(party.name)}</a></p>
       <div class="sheet">
         <section class="parchment head">
+          ${c.portrait ? `<span class="frame-img big"><img src="${esc(c.portrait)}" alt="Portrait of ${esc(c.name)}"></span>` : ""}
           <h2>${esc(c.name)} <small>${esc(race.name)} ${esc(cls.name)} ${lvl}</small></h2>
           <p class="meta">${esc(c.alignment)} · ${esc(c.deity)}${c.domains ? " · " + esc(c.domains) : ""}</p>
           <p class="role">${esc(c.role)}</p>
@@ -163,6 +212,8 @@
           <p><b>Skills:</b> ${esc(c.skills)}</p>
           ${c.tips ? `<ul class="tips">${c.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
         </section>
+
+        ${currentHtml(c)}
 
         <section class="parchment wide">
           <h3>Level progression</h3>
