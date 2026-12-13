@@ -11,7 +11,44 @@ window.PARTY_DATA["fragarach-scather"] = {
     "(Ignis and Alexia) built to carry Scather and Fragarach, backed by a generalist wizard, a ranged " +
     "halfling rogue and a dwarven druid.",
 
-  goal: {
+  quests: [
+  {
+    id: "opening",
+    title: "Opening route: Furnok's ring → Moathouse cave → Lareth",
+    intro:
+      "Fastest safe start for a level 1 party: get a Ring of Invisibility in Hommlet, scout the Moathouse " +
+      "with it to unlock the back cave exit, then hit Lareth from behind and learn where the Temple is. " +
+      "Compiled from walkthroughs and speedruns, not tested on the Steam build: save before every step.",
+    steps: [
+      { title: "Hommlet: find Furnok in the Welcome Wench",
+        detail: "Furnok (rogue, north corner of the main floor) plays dice/cards and cheats. He carries a Ring of Invisibility and a Dagger +1." },
+      { title: "Catch Furnok cheating",
+        detail: "Use the character with the best Spot (Yuu; Wunther and Alexia have high Wis). Once caught he offers to join for free. Don't report him to Gandigoot: that only gives a little XP and a room." },
+      { title: "Recruit him, then kill him away from witnesses",
+        detail: "The ring cannot be pickpocketed at low level. Take him out of town (e.g. the first stop of the next trip), dismiss him, kill him and loot the ring and the Dagger +1. He also steals from the party while he travels with you, so don't wait." },
+      { title: "Give the ring to Yuu and pick up the Cloaks of the Eye",
+        detail: "At the Moathouse, Yuu turns invisible before the frog pools and walks past the frogs and the courtyard brigands. Optional: Dungeon Level 2 has a chest with 8 Cloaks of the Eye right by the stairs. Wearing them lets you talk past Lubash and the gnolls." },
+      { title: "Sneak to the hidden cave exit",
+        detail: "Go down to Dungeon Level 2 and follow the tunnels past the gnolls and bugbears to the exit to the surface at the far end, next to Lareth's quarters. Leaving through it adds the Moathouse cave exit to the world map." },
+      { title: "Bring the whole party through the cave",
+        detail: "Travel from Hommlet straight to the cave exit. You skip the frogs, brigands, Lubash, bugbears and gnolls. Rest before going in." },
+      { title: "Clear Lareth's guards",
+        detail: "Two rooms of guardsmen with a Sergeant and a Lieutenant. Hold the doorway: Marendel's Sleep, Wunther's Entangle, Ignis and Alexia in the gap, Yuu shooting." },
+      { title: "Fight Lareth",
+        detail: "Drow cleric with Hold Person, Command and Silence. Surround him and focus him down. Protection from Evil from Alexia helps against Hold Person." },
+      { title: "When he begs, spare him to get the Temple location",
+        detail: "Near death he offers his service and the Temple's location. Accept: the Temple is marked on the world map. He WILL betray you at the Temple, so either kill him now that you have the location, or dismiss him before you go there." },
+      { title: "Loot Lareth and read his journal",
+        detail: "Lareth's Breastplate (for Alexia), Ring of Freedom of Movement, Staff of Striking, plus his drawer. The journal in his dresser marks Nulb on the world map." },
+    ],
+    warnings: [
+      "Killing a recruited NPC inside Hommlet can turn townsfolk hostile. Do it outside.",
+      "Lareth only keeps his promise up to the Temple, then he turns on you.",
+      "Disease: the Moathouse rats and ticks carry it. Avoid them if you can.",
+    ],
+  },
+  {
+    id: "swords",
     title: "The Swords of Answering: Fragarach & Scather",
     intro:
       "Prince Thrommel of Furyondy carries Fragarach. Rescue him, keep his sword, then bring him back to life " +
@@ -41,6 +78,7 @@ window.PARTY_DATA["fragarach-scather"] = {
       "Fragarach hurts Lawful and Neutral wielders. Keep it away from Wunther (Neutral Good is fine per the module, but test with a save).",
     ],
   },
+  ],
 
   characters: [
     {

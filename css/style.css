@@ -225,3 +225,4 @@ a:hover { color: #a8321f; }
 
 /* ---------- Footer ---------- */
 .footer { text-align: center; color: var(--parch-dark); font-size: .85rem; opacity: .7; padding: 10px; }
+.toc { font-family: var(--font-head); font-size: .95rem; }

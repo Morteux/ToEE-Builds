@@ -32,14 +32,29 @@
     </a>`;
   }
 
-  function storageKey(party) { return "toee-goal-" + party.id; }
-  function loadDone(party) {
-    try { return JSON.parse(localStorage.getItem(storageKey(party))) || []; } catch { return []; }
+  const storageKey = (party, q) => "toee-quest-" + party.id + "-" + q.id;
+  function loadDone(party, q) {
+    try { return JSON.parse(localStorage.getItem(storageKey(party, q))) || []; } catch { return []; }
+  }
+
+  function questHtml(party, g) {
+    const done = loadDone(party, g);
+    return `<section class="parchment quest">
+        <h2>${esc(g.title)}</h2>
+        <p>${esc(g.intro)}</p>
+        <ol class="steps">${g.steps.map((s, i) => `
+          <li class="${done.includes(i) ? "done" : ""}">
+            <label><input type="checkbox" data-quest="${esc(g.id)}" data-step="${i}" ${done.includes(i) ? "checked" : ""}>
+            <strong>${esc(s.title)}</strong></label>
+            <p>${esc(s.detail)}</p>
+          </li>`).join("")}
+        </ol>
+        ${g.warnings && g.warnings.length ? `<div class="warning"><h3>Beware</h3><ul>${g.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
+      </section>`;
   }
 
   function renderParty(party) {
-    const done = loadDone(party);
-    const g = party.goal;
+    const quests = party.quests || [];
     app.innerHTML = `
       <section class="portraits">${party.characters.map((c) => portrait(c, party, false)).join("")}</section>
       <section class="parchment">
@@ -54,26 +69,23 @@
             <td>${esc(c.alignment)}</td><td>${esc(c.role)}</td></tr>`).join("")}
           </tbody>
         </table>
+        ${quests.length > 1 ? `<p class="toc">Quests: ${quests.map((q) => `<a href="#/${party.id}" data-jump="${esc(q.id)}">${esc(q.title)}</a>`).join(" · ")}</p>` : ""}
       </section>
-      ${g ? `<section class="parchment quest">
-        <h2>${esc(g.title)}</h2>
-        <p>${esc(g.intro)}</p>
-        <ol class="steps">${g.steps.map((s, i) => `
-          <li class="${done.includes(i) ? "done" : ""}">
-            <label><input type="checkbox" data-step="${i}" ${done.includes(i) ? "checked" : ""}>
-            <strong>${esc(s.title)}</strong></label>
-            <p>${esc(s.detail)}</p>
-          </li>`).join("")}
-        </ol>
-        ${g.warnings && g.warnings.length ? `<div class="warning"><h3>Beware</h3><ul>${g.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
-      </section>` : ""}`;
+      ${quests.map((q) => `<div id="quest-${esc(q.id)}">${questHtml(party, q)}</div>`).join("")}`;
 
+    app.querySelectorAll("a[data-jump]").forEach((a) =>
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        document.getElementById("quest-" + a.dataset.jump).scrollIntoView({ behavior: "smooth" });
+      })
+    );
     app.querySelectorAll("input[data-step]").forEach((box) =>
       box.addEventListener("change", () => {
+        const q = quests.find((x) => x.id === box.dataset.quest);
         const i = Number(box.dataset.step);
-        const cur = new Set(loadDone(party));
+        const cur = new Set(loadDone(party, q));
         box.checked ? cur.add(i) : cur.delete(i);
-        localStorage.setItem(storageKey(party), JSON.stringify([...cur]));
+        localStorage.setItem(storageKey(party, q), JSON.stringify([...cur]));
         box.closest("li").classList.toggle("done", box.checked);
       })
     );
