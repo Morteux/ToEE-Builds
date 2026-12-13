@@ -52,7 +52,7 @@ window.PARTY_DATA["fragarach-scather"] = {
     title: "The Swords of Answering: Fragarach & Scather",
     intro:
       "Prince Thrommel of Furyondy carries Fragarach. Rescue him, keep his sword, then bring him back to life " +
-      "and out of the Temple so his people send Scather as a reward. Steps are based on player reports; " +
+      "and out of the Temple so his people send Scather as a reward. Steps confirmed by playing on the Steam build where noted; " +
       "save before every step.",
     steps: [
       { title: "Keep the party Good (ideally Chaotic Good)",
@@ -61,16 +61,18 @@ window.PARTY_DATA["fragarach-scather"] = {
         detail: "Thrommel is at location #32, behind a secret door. Have Yuu search the walls." },
       { title: "Free Prince Thrommel",
         detail: "He is a level 10 fighter and joins the party. He leaves if you exit the Temple, so plan the next step inside." },
-      { title: "Take Fragarach",
-        detail: "Followers will not hand it over. The known trick: Thrommel dies, you loot Fragarach and stash it in a container (don't keep it equipped)." },
+      { title: "Let Thrommel die alone against the gelatinous cube",
+        detail: "Followers will not hand Fragarach over. There is a gelatinous cube near Thrommel's cell: let him fight it on his own (keep the party out of it) until he dies." },
+      { title: "Loot Fragarach and hide it in the extraplanar chest",
+        detail: "Take Fragarach from his body, put it in the extraplanar chest and dismiss the chest. That keeps the sword safe from the reward script." },
       { title: "Raise Thrommel",
-        detail: "Jaroo (druid in Hommlet) or the church can raise him; Alexia gets Raise Dead herself at Cleric 9." },
+        detail: "Any way works: Jaroo (druid in Hommlet), the church, a scroll, or Alexia's own Raise Dead at Cleric 9." },
       { title: "Escort him out and accept the reward",
         detail: "When he leaves the party, accept his offer of a reward." },
       { title: "Wait for the courier (~20+ days)",
         detail: "A random encounter brings 2000 gp, rings of protection and Scather. Travel or rest to pass time." },
       { title: "Equip the swords",
-        detail: "Fragarach → Alexia, Scather → Ignis. Both are bastard swords in-game (some sources say Scather is a greatsword: check the tooltip)." },
+        detail: "Fragarach → Alexia, Scather → Ignis. Both are bastard swords in-game (confirmed for Scather on the Steam build)." },
     ],
     warnings: [
       "Never put both swords on one character (two-weapon fighting with both is linked to freezes).",
