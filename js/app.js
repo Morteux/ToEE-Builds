@@ -36,7 +36,11 @@
 
   const storageKey = (party, q) => "toee-quest-" + party.id + "-" + q.id;
   function loadDone(party, q) {
-    try { return JSON.parse(localStorage.getItem(storageKey(party, q))) || []; } catch { return []; }
+    const fallback = q.steps.map((st, i) => (q.status === "done" || st.done ? i : -1)).filter((i) => i >= 0);
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey(party, q)));
+      return Array.isArray(saved) ? saved : fallback;
+    } catch { return fallback; }
   }
 
   function questHtml(party, g) {

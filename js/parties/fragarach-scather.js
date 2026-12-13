@@ -122,6 +122,35 @@ window.PARTY_DATA["fragarach-scather"] = {
       "Fragarach hurts Lawful and Neutral wielders. Keep it away from Wunther (Neutral Good is fine per the module, but test with a save).",
     ],
   },
+  {
+    id: "endgame",
+    title: "Final part: the Temple, the Nodes and Zuggtmoy",
+    intro:
+      "High-level route from where the save is to the end of the game. Aim to be close to the level 10 cap before the Nodes. " +
+      "Compiled from walkthroughs (GameBanshee, Sorcerer's Place), not tested on the Steam build: save before every step.",
+    steps: [
+      { title: "Dungeon Level 1: the Earth Temple",
+        detail: "Romag's temple. Either clear it or play the temples against each other with the matching robes (you carry all four). Wonnilon is held around here: free him for Yuu's repeating crossbow." },
+      { title: "Dungeon Level 2: Water, Air and Fire temples",
+        detail: "Belsornig (Water), Kelno (Air) and Alrrem (Fire). Each priest offers quests against the others; finish them or kill them. Remember the swords' freeze against fire-shielded enemies in the Fire Temple: swap weapons there." },
+      { title: "Dungeon Level 3: the Orb of Golden Death",
+        detail: "Loot the Orb of Golden Death (area #8). Don't let its carrier talk to the old woman on the Locked Level: they can be turned into her thrall. Grab the Arcane Scroll of Gust of Wind from the chest at #14 too." },
+      { title: "Dungeon Level 4: the Greater Temple and Hedrack",
+        detail: "Hedrack, the high priest, runs the Greater Temple. Kill him (save first: it's the hardest fight so far). The portals on the left side of the level lead to the four elemental nodes." },
+      { title: "The four Elemental Nodes",
+        detail: "Air, Earth, Fire and Water planes, each with a boss guarding an elemental gem. Recommended at level 10. Yuu can pickpocket the gems instead of fighting. Beating all four opens a magical doorway on Level 4 to the Locked Level." },
+      { title: "Prepare for Zuggtmoy",
+        detail: "Holy weapons bypass her damage resistance (Fragarach and Scather help), and slashing weapons of +3 or better do real damage. Buy Holy Water (Calmert in Hommlet or Skole in Nulb). Before the fight: Stoneskin, Haste, Barkskin, Prayer." },
+      { title: "Best ending: destroy the Orb, then kill her within 4 days",
+        detail: "Have the Orb of Golden Death destroyed (walkthroughs say Prishella in Hommlet can do it), then reach the Locked Level and kill Zuggtmoy within 4 days. Otherwise she is only banished and can return." },
+      { title: "The Locked Level: face the old woman",
+        detail: "Reach it through the secret stairway behind the throne of the Temple ground floor (with the Orb) or the Level 4 doorway. The old woman is Zuggtmoy. Refuse her offers, kill her summons fast, isolate and flank her. If she surrenders near death, decide: accepting gives a different ending." },
+    ],
+    warnings: [
+      "Picking her pillar of platinum or just refusing her without a fight only banishes her for 66 years.",
+      "Fire-shielded enemies + Fragarach/Scather counter-attack = known freeze. Fire Temple and Fire Node: use backup weapons.",
+    ],
+  },
   ],
 
   characters: [
