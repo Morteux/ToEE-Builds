@@ -8,7 +8,7 @@ window.PARTY_DATA["fragarach-scather"] = {
   levelCap: 10,
   summary:
     "Five Hommlet adventurers of Kord, Boccob, Olidammara and Moradin. Two front-line sword wielders " +
-    "(Ignis and Alexia) built to carry Scather and Fragarach, backed by a generalist wizard, a ranged " +
+    "(Ignis and Alexia) built to carry Fragarach and Scather, backed by a generalist wizard, a ranged " +
     "halfling rogue and a dwarven druid.",
 
   quests: [
@@ -72,7 +72,7 @@ window.PARTY_DATA["fragarach-scather"] = {
       { title: "Wait for the courier (~20+ days)",
         detail: "A random encounter brings 2000 gp, rings of protection and Scather. Travel or rest to pass time." },
       { title: "Equip the swords",
-        detail: "Fragarach → Alexia, Scather → Ignis. Both are bastard swords in-game (confirmed for Scather on the Steam build)." },
+        detail: "Fragarach → Ignis, Scather → Alexia. Both are bastard swords in-game (confirmed for Scather on the Steam build)." },
     ],
     warnings: [
       "Never put both swords on one character (two-weapon fighting with both is linked to freezes).",
@@ -91,8 +91,8 @@ window.PARTY_DATA["fragarach-scather"] = {
       class: "fighter",
       alignment: "Chaotic Good",
       deity: "Kord",
-      role: "Main tank & damage — Scather",
-      weapon: "Scather (bastard sword, two-handed for Power Attack). Before it: masterwork bastard sword or greatsword.",
+      role: "Main tank & damage — Fragarach",
+      weapon: "Fragarach (bastard sword, two-handed for Power Attack). Before it: masterwork bastard sword.",
       armor: "Heaviest available: banded → full plate. Shield only if you go one-handed.",
       base: { str: 18, dex: 16, con: 16, int: 12, wis: 12, cha: 14 },
       levels: [
@@ -120,16 +120,16 @@ window.PARTY_DATA["fragarach-scather"] = {
       class: "cleric",
       alignment: "Chaotic Good",
       deity: "Kord",
-      role: "Battle cleric & healer — Fragarach",
-      weapon: "Fragarach (bastard sword). Before it: morningstar or heavy mace (simple, no penalty).",
-      armor: "Full plate + heavy shield once she wields Fragarach one-handed.",
+      role: "Battle cleric & healer — Scather",
+      weapon: "Scather (bastard sword). Before it: morningstar or heavy mace (simple, no penalty).",
+      armor: "Full plate + heavy shield once she wields Scather one-handed.",
       domains: "Good + Luck (Luck: once per day reroll)",
       base: { str: 16, dex: 14, con: 14, int: 13, wis: 18, cha: 12 },
       levels: [
         { feats: ["Power Attack", "Cleave"], features: ["Turn Undead", "Domains: Good, Luck"],
           note: "Cleave normally needs BAB +1; the save shows it anyway. Check it works in-game." },
         {},
-        { feats: ["Exotic Weapon Proficiency (Bastard Sword)"], note: "Needed for Fragarach without the -4 penalty." },
+        { feats: ["Exotic Weapon Proficiency (Bastard Sword)"], note: "Needed for Scather without the -4 penalty." },
         { ability: "wis" },
         {},
         { feats: ["Weapon Focus (Bastard Sword)"] },
