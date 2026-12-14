@@ -17,10 +17,39 @@
     return { partyId, charId, lvl: parseInt(params.get("lvl"), 10), part: params.get("part") };
   }
 
-  function renderNav(current) {
-    nav.innerHTML = window.PARTIES.map(
-      (p) => `<a class="tab ${p.id === current ? "active" : ""}" href="#/${p.id}">${esc(p.name)}</a>`
-    ).join("");
+  const ALIGNMENTS = [
+    "Lawful Good", "Neutral Good", "Chaotic Good",
+    "Lawful Neutral", "True Neutral", "Chaotic Neutral",
+    "Lawful Evil", "Neutral Evil", "Chaotic Evil",
+  ];
+
+  function renderNav() { nav.innerHTML = ""; }
+
+  /* Party picker styled after the game's "Party Alignment" screen (art from the game's pc_creation UI). */
+  function alignmentWindow(current) {
+    const byAlign = {};
+    window.PARTIES.forEach((p) => { byAlign[p.partyAlignment] = byAlign[p.partyAlignment] || p; });
+    const buttons = ALIGNMENTS.map((al, i) => {
+      const p = byAlign[al];
+      const left = ((53 + (i % 3) * 131) / 483) * 100, top = ((73 + Math.floor(i / 3) * 51) / 402) * 100;
+      const style = `style="left:${left.toFixed(3)}%;top:${top.toFixed(3)}%"`;
+      if (!p) return `<span class="al-btn disabled" ${style} data-al="${esc(al)}">${esc(al)}</span>`;
+      return `<a class="al-btn ${p.id === current.id ? "active" : ""}" ${style} href="#/${p.id}" data-party="${esc(p.id)}">${esc(al)}</a>`;
+    }).join("");
+    return `<section class="align-window" aria-label="Choose a party by alignment">
+        <h2 class="al-title">Party Alignment</h2>
+        ${buttons}
+        <div class="al-desc" aria-live="polite">${alignDesc(current)}</div>
+        <a class="al-foot l" href="#party-members">Party</a>
+        <a class="al-foot r" href="#guide">Guide</a>
+      </section>`;
+  }
+
+  function alignDesc(p, al) {
+    if (!p) return `<b>${esc(al)}</b><p class="muted">No party planned for this alignment yet.</p>`;
+    return `<b>${esc(p.name)}</b> <small>${esc(p.partyAlignment)}</small>
+      <div class="al-faces">${p.characters.map((c) => c.portrait ? `<img src="${esc(c.portrait.replace(".webp", "-small.webp"))}" alt="${esc(c.name)}" title="${esc(c.name)}">` : "").join("")}</div>
+      <p>${esc(p.tagline || p.summary)}</p>`;
   }
 
   function portrait(c, party, active) {
@@ -178,7 +207,7 @@
 
   function renderParty(party, partParam) {
     const quests = party.quests || [];
-    const firstOpen = quests.find((q) => q.status !== "done") || quests[0];
+    const firstOpen = quests.find((q) => loadDone(party, q).length < q.steps.length) || quests[quests.length - 1];
     const page = quests.find((q) => q.id === partParam) || firstOpen;
     const pi = quests.indexOf(page);
     const pager = quests.length > 1 ? `<nav class="pager" aria-label="Guide parts">
@@ -187,11 +216,13 @@
         ${pi < quests.length - 1 ? `<a class="pg-step" href="#/${party.id}?part=${esc(quests[pi + 1].id)}">Next →</a>` : `<span class="pg-step off">Next →</span>`}
       </nav>` : "";
     app.innerHTML = `
-      <section class="portraits">${party.characters.map((c) => portrait(c, party, false)).join("")}</section>
+      ${alignmentWindow(party)}
+      <section class="portraits" id="party-members">${party.characters.map((c) => portrait(c, party, false)).join("")}</section>
       <section class="parchment">
         <h2>${esc(party.name)}</h2>
         <p class="meta">Save: ${esc(party.save)} · Party alignment: ${esc(party.partyAlignment)} · Plan to level ${party.levelCap}</p>
         <p>${esc(party.summary)}</p>
+        ${party.notes ? `<ul class="tips">${party.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
         <table class="ledger">
           <thead><tr><th>Name</th><th>Race / Class</th><th>Alignment</th><th>Role</th></tr></thead>
           <tbody>${party.characters.map((c) => `
@@ -207,6 +238,20 @@
       <div id="guide">${pager}${page ? `<div id="quest-${esc(page.id)}">${questHtml(party, page)}</div>` : ""}${pager}</div>`;
 
     if (partParam) requestAnimationFrame(() => document.getElementById("guide").scrollIntoView());
+    const desc = app.querySelector(".al-desc");
+    app.querySelectorAll(".al-btn").forEach((b) => {
+      const p = window.PARTIES.find((x) => x.id === b.dataset.party);
+      b.addEventListener("mouseenter", () => (desc.innerHTML = alignDesc(p, b.dataset.al)));
+      b.addEventListener("focus", () => (desc.innerHTML = alignDesc(p, b.dataset.al)));
+      b.addEventListener("mouseleave", () => (desc.innerHTML = alignDesc(party)));
+    });
+    app.querySelectorAll(".al-foot").forEach((a) =>
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        const t = document.querySelector(a.getAttribute("href"));
+        if (t) t.scrollIntoView({ behavior: "smooth" });
+      })
+    );
     app.querySelectorAll("input[data-step]").forEach((box) =>
       box.addEventListener("change", () => {
         const q = quests.find((x) => x.id === box.dataset.quest);

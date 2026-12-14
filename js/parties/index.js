@@ -4,6 +4,6 @@
  *   2. Add a <script> tag for it in index.html (before this file).
  *   3. Add its id to the list below.
  */
-window.PARTIES = ["fragarach-scather"]
+window.PARTIES = ["fragarach-scather", "hammer-of-st-cuthbert"]
   .map((id) => window.PARTY_DATA[id])
   .filter(Boolean);

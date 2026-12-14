@@ -3,6 +3,7 @@ window.PARTY_DATA = window.PARTY_DATA || {};
 window.PARTY_DATA["fragarach-scather"] = {
   id: "fragarach-scather",
   name: "The Answerers",
+  tagline: "The two Swords of Answering in human hands, backed by a wizard, a halfling sniper and a dwarven druid.",
   save: "Aventura (module ToEESteam)",
   partyAlignment: "Chaotic Good",
   levelCap: 10,
