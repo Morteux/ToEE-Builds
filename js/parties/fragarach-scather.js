@@ -7,7 +7,7 @@ window.PARTY_DATA["fragarach-scather"] = {
   partyAlignment: "Chaotic Good",
   levelCap: 10,
   snapshot: {
-    source: "Save slot 81, read on 13 Dec 2026 (party in Hommlet)",
+    source: "Save slot 84, read on 14 Dec 2026 (party in Nulb)",
     nextLevelXp: { 5: 10000, 6: 15000, 7: 21000 },
     progress: [
       "Moathouse cleared and Lareth defeated (his plate boots and Ring of Freedom of Movement are on the party).",
@@ -17,7 +17,7 @@ window.PARTY_DATA["fragarach-scather"] = {
       "Extraplanar Chest in Ignis' pack (Marendel knows the spell).",
     ],
     next: [
-      "Wunther (9,131 XP) and Alexia (6,762 XP) are the next to level up. Both died once and were raised, which cost them a level each.",
+      "Wunther (9,731 XP) and Alexia (7,362 XP) are the next to level up. Both died once and were raised, which cost them a level each.",
       "Yuu still uses a masterwork light crossbow. Wonnilon's Repeating Light Crossbow +1 belongs to the gnome Wonnilon, held in the Earth Temple area.",
       "Level 6 for Ignis, Yuu and Marendel at 15,000 XP.",
     ],
@@ -159,12 +159,7 @@ window.PARTY_DATA["fragarach-scather"] = {
       portrait: "img/portraits/ignis.webp",
       weaponArt: { src: "img/items/fragarach.webp", name: "Fragarach" },
       current: {
-        level: 5, xp: 12387,
-        equipped: ["Fragarach", "Masterwork Metal Tower Shield", "Prince Thrommel's Plate Armor", "Gold Plumed Helm",
-          "Amulet of Proof against Detection and Location", "Chainmail Gloves", "Lareth's Plate Boots",
-          "Fire Temple Crimson Robes", "Ring of Invisibility", "Ring of Protection +1", "Thieves' Tools"],
-        pack: ["Extraplanar Chest Miniature", "Temple Map", "Green Elven Chain", "Chain Devil Helm",
-          "Lady's Ring inscribed \"From Jay\"", "5 Cure Light Wounds potions", "3 Cure Serious Wounds potions"],
+        level: 5, xp: 12921,
         skills: "Intimidate 8, Diplomacy 4, Gather Information 4, Sense Motive 4",
       },
       name: "Ignis",
@@ -200,10 +195,7 @@ window.PARTY_DATA["fragarach-scather"] = {
       portrait: "img/portraits/alexia.webp",
       weaponArt: { src: "img/items/scather.webp", name: "Scather" },
       current: {
-        level: 4, xp: 6762,
-        equipped: ["Scather", "Steel Shield +2", "Purple Elven Chain", "Great Helm", "Silver Plate Boots",
-          "Gloves of Dexterity +2", "Air Temple Ivory Robes", "Ring of Protection +1"],
-        pack: ["Healer's Kit", "7 Cure Light Wounds potions", "2 Cure Serious Wounds potions", "Cure Moderate Wounds potion"],
+        level: 4, xp: 7362,
         skills: "Concentration 7, Diplomacy 7, Heal 7, Spellcraft 7",
         note: "Died once and was raised, which cost her a level. That's why she is behind the others.",
       },
@@ -248,11 +240,7 @@ window.PARTY_DATA["fragarach-scather"] = {
       portrait: "img/portraits/yuu.webp",
       weaponArt: { src: "img/items/mw-light-crossbow.webp", name: "Masterwork Light Crossbow" },
       current: {
-        level: 5, xp: 12417,
-        equipped: ["Masterwork Light Crossbow", "Quarrel of Bolts (246)", "Mithral Shirt", "Cloak of Elvenkind",
-          "Gloves of Dexterity +4", "Eyeglasses", "Black Leather Boots", "Ring of Invisibility", "Ring of Protection +1",
-          "Masterwork Thieves' Tools"],
-        pack: ["Wakizashi +1", "Dagger +2", "Jaunty Hat", "3 Cure Light Wounds potions", "3 Cure Serious Wounds potions"],
+        level: 5, xp: 12951,
         skills: "8 ranks each in Bluff, Disable Device, Gather Information, Hide, Listen, Move Silently, Open Lock, Sleight of Hand, Search, Spot, Tumble",
       },
       name: "Yuu",
@@ -290,11 +278,7 @@ window.PARTY_DATA["fragarach-scather"] = {
       portrait: "img/portraits/marendel.webp",
       weaponArt: { src: "img/items/light-crossbow.webp", name: "Light Crossbow" },
       current: {
-        level: 5, xp: 11417,
-        equipped: ["Light Crossbow", "Quarrel of Bolts (111)", "Black Farmer Garb", "Black Wizard Hat", "Black Leather Boots",
-          "Black Leather Gloves", "Water Temple Moss-Green Robes", "Gnome Ring", "Ring of Protection +1"],
-        pack: ["Scholar's Kit", "Scrolls: Raise Dead, Heal, Mage Armor, Cure Critical/Serious/Moderate/Light/Minor Wounds",
-          "2 Cure Light Wounds potions", "Cure Serious Wounds potion"],
+        level: 5, xp: 11951,
         skills: "Concentration 8, Spellcraft 8, Bluff 4, Listen 4, Search 4, Spot 4",
         spellbook: [
           "0: Acid Splash, Daze, Detect Magic, Disrupt Undead, Flare, Open/Close, Ray of Frost, Read Magic, Resistance",
@@ -343,10 +327,7 @@ window.PARTY_DATA["fragarach-scather"] = {
       portrait: "img/portraits/wunther.webp",
       weaponArt: { src: "img/items/warhammer.webp", name: "Warhammer" },
       current: {
-        level: 4, xp: 9131,
-        equipped: ["Warhammer", "Wooden Elvish Shield", "Moon-Ivy Armor", "Druidic Helm", "Chainmail Boots",
-          "Gloves of Dexterity +2", "Earth Temple Brown Robes", "Lareth's Ring of Freedom of Movement", "Ring of Protection +1"],
-        pack: ["Spyglass", "3 Cure Light Wounds potions", "2 Cure Serious Wounds potions"],
+        level: 4, xp: 9731,
         skills: "Concentration 7, Heal 4, Listen 4, Spot 3, Survival 3",
         note: "Died once and was raised, which cost him a level. That's why he is behind the others.",
       },

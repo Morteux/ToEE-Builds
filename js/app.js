@@ -14,7 +14,7 @@
     const [path, query] = location.hash.replace(/^#\/?/, "").split("?");
     const [partyId, charId] = path.split("/");
     const params = new URLSearchParams(query || "");
-    return { partyId, charId, lvl: parseInt(params.get("lvl"), 10) };
+    return { partyId, charId, lvl: parseInt(params.get("lvl"), 10), part: params.get("part") };
   }
 
   function renderNav(current) {
@@ -34,7 +34,7 @@
     </a>`;
   }
 
-  const storageKey = (party, q) => "toee-quest-" + party.id + "-" + q.id;
+  const storageKey = (party, q) => "toee-quest-v2-" + party.id + "-" + q.id;
   function loadDone(party, q) {
     const fallback = q.steps.map((st, i) => (q.status === "done" || st.done ? i : -1)).filter((i) => i >= 0);
     try {
@@ -73,7 +73,7 @@
         <td>${esc(R.CLASSES[c.class].name)} ${cur.level}</td>
         <td><div class="xpbar" title="${cur.xp.toLocaleString("en")} / ${need ? need.toLocaleString("en") : "—"} XP"><span style="width:${pct}%"></span></div>
           <small>${cur.xp.toLocaleString("en")}${need ? " / " + need.toLocaleString("en") + " XP for level " + (cur.level + 1) : " XP"}</small></td>
-        <td>${c.weaponArt ? `<img class="item-icon sm" src="${esc(c.weaponArt.src)}" alt="">` : ""}${esc(cur.equipped[0] || "")}</td></tr>`;
+        <td>${mainWeaponHtml(party, c)}</td></tr>`;
     }).join("");
     return `<section class="parchment snapshot">
         <h2>Where the party stands <small>${esc(snap.source)}</small></h2>
@@ -111,23 +111,81 @@
       </section>`;
   }
 
-  function currentHtml(c) {
+  const ITEMS = window.ITEMS || {};
+  const SLOT_LABEL = {
+    helm: "Helm", necklace: "Necklace", cloak: "Cloak", robes: "Robes", armor: "Armor", gloves: "Gloves",
+    bracers: "Bracers", ring1: "Ring", ring2: "Ring", boots: "Boots", weapon: "Weapon", offhand: "Off-hand",
+    shield: "Shield", ammo: "Ammo", tools: "Tools", instrument: "Instrument",
+  };
+  const LEFT = ["helm", "necklace", "cloak", "robes", "armor"];
+  const RIGHT = ["gloves", "bracers", "ring1", "ring2", "boots"];
+  const BOTTOM = ["weapon", "offhand", "shield", "ammo", "tools"];
+
+  function saveEq(party, c) { return party.saveEquipment && party.saveEquipment[c.id]; }
+
+  function mainWeaponHtml(party, c) {
+    const eq = saveEq(party, c);
+    const w = eq && eq.slots.weapon && ITEMS[eq.slots.weapon[0]];
+    if (!w) return "";
+    return `<img class="item-icon sm" src="${esc(w.icon)}" alt="">${esc(w.name)}`;
+  }
+
+  function slotHtml(slot, entry) {
+    const it = entry && ITEMS[entry[0]];
+    if (!it) return `<div class="slot empty" title="${esc(SLOT_LABEL[slot])}"><span>${esc(SLOT_LABEL[slot])}</span></div>`;
+    return `<button type="button" class="slot" data-item="${entry[0]}" title="${esc(it.name)}">
+        <img src="${esc(it.icon)}" alt="${esc(it.name)}">${entry[1] > 1 ? `<span class="qty">${entry[1]}</span>` : ""}
+      </button>`;
+  }
+
+  function equipmentHtml(party, c) {
+    const eq = saveEq(party, c);
+    if (!eq) return "";
+    const col = (list) => list.map((sl) => slotHtml(sl, eq.slots[sl])).join("");
+    const first = eq.slots.weapon || Object.values(eq.slots)[0];
+    return `<div class="paperdoll">
+        <div class="pd-col">${col(LEFT)}</div>
+        <div class="pd-center">
+          ${c.portrait ? `<span class="frame-img big"><img src="${esc(c.portrait)}" alt=""></span>` : ""}
+          <div class="pd-row">${col(BOTTOM)}</div>
+        </div>
+        <div class="pd-col">${col(RIGHT)}</div>
+        <div class="item-info" aria-live="polite">${itemInfoHtml(first && first[0])}</div>
+      </div>
+      <h4>In the pack</h4>
+      <div class="pack">${eq.pack.map((e) => slotHtml("pack", e).replace('class="slot"', 'class="slot"')).join("")}</div>`;
+  }
+
+  function itemInfoHtml(id) {
+    const it = id && ITEMS[id];
+    if (!it) return `<p class="muted">Pick an item to see its details.</p>`;
+    const [desc, ...stats] = it.info.split(/\n\s*\n/);
+    return `<div class="ii-head"><img src="${esc(it.icon)}" alt=""><b>${esc(it.name)}</b></div>
+      ${it.info ? `<p>${esc(desc).replace(/\n/g, "<br>")}</p>${stats.length ? `<p class="ii-stats">${esc(stats.join("\n")).replace(/\n/g, "<br>")}</p>` : ""}` : `<p class="muted">No in-game description.</p>`}`;
+  }
+
+  function currentHtml(c, party) {
     const cur = c.current;
     if (!cur) return "";
     return `<section class="parchment wide current-state">
         <h3>In the save now <small>level ${cur.level} · ${cur.xp.toLocaleString("en")} XP</small></h3>
-        <div class="cols">
-          <div><h4>Equipped</h4><ul class="gear">${cur.equipped.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
-          <div><h4>In the pack</h4><ul class="gear">${cur.pack.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
-        </div>
+        ${equipmentHtml(party, c)}
         <p><b>Skill ranks:</b> ${esc(cur.skills)}</p>
         ${cur.spellbook ? `<h4>Spellbook</h4><ul class="gear">${cur.spellbook.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
         ${cur.note ? `<p class="note">${esc(cur.note)}</p>` : ""}
       </section>`;
   }
 
-  function renderParty(party) {
+  function renderParty(party, partParam) {
     const quests = party.quests || [];
+    const firstOpen = quests.find((q) => q.status !== "done") || quests[0];
+    const page = quests.find((q) => q.id === partParam) || firstOpen;
+    const pi = quests.indexOf(page);
+    const pager = quests.length > 1 ? `<nav class="pager" aria-label="Guide parts">
+        ${pi > 0 ? `<a class="pg-step" href="#/${party.id}?part=${esc(quests[pi - 1].id)}">← Previous</a>` : `<span class="pg-step off">← Previous</span>`}
+        ${quests.map((q, i) => `<a class="pg ${q === page ? "active" : ""} ${q.status === "done" ? "done" : ""}" href="#/${party.id}?part=${esc(q.id)}" title="${esc(q.title)}">Part ${i + 1}${q.status === "done" ? " ✓" : ""}</a>`).join("")}
+        ${pi < quests.length - 1 ? `<a class="pg-step" href="#/${party.id}?part=${esc(quests[pi + 1].id)}">Next →</a>` : `<span class="pg-step off">Next →</span>`}
+      </nav>` : "";
     app.innerHTML = `
       <section class="portraits">${party.characters.map((c) => portrait(c, party, false)).join("")}</section>
       <section class="parchment">
@@ -142,18 +200,13 @@
             <td>${esc(c.alignment)}</td><td>${esc(c.role)}</td></tr>`).join("")}
           </tbody>
         </table>
-        ${quests.length > 1 ? `<p class="toc">Quests: ${quests.map((q) => `<a href="#/${party.id}" data-jump="${esc(q.id)}">${esc(q.title)}</a>`).join(" · ")}</p>` : ""}
+        ${quests.length > 1 ? `<p class="toc">Guide: ${quests.map((q, i) => `<a href="#/${party.id}?part=${esc(q.id)}" data-jump="${esc(q.id)}">${i + 1}. ${esc(q.title)}</a>`).join(" · ")}</p>` : ""}
       </section>
       ${snapshotHtml(party)}
       ${recordsHtml(party)}
-      ${quests.map((q) => `<div id="quest-${esc(q.id)}">${questHtml(party, q)}</div>`).join("")}`;
+      <div id="guide">${pager}${page ? `<div id="quest-${esc(page.id)}">${questHtml(party, page)}</div>` : ""}${pager}</div>`;
 
-    app.querySelectorAll("a[data-jump]").forEach((a) =>
-      a.addEventListener("click", (e) => {
-        e.preventDefault();
-        document.getElementById("quest-" + a.dataset.jump).scrollIntoView({ behavior: "smooth" });
-      })
-    );
+    if (partParam) requestAnimationFrame(() => document.getElementById("guide").scrollIntoView());
     app.querySelectorAll("input[data-step]").forEach((box) =>
       box.addEventListener("change", () => {
         const q = quests.find((x) => x.id === box.dataset.quest);
@@ -245,7 +298,7 @@
           ${c.tips ? `<ul class="tips">${c.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
         </section>
 
-        ${currentHtml(c)}
+        ${currentHtml(c, party)}
 
         <section class="parchment wide">
           <h3>Level progression</h3>
@@ -254,6 +307,13 @@
         ${spells}
       </div>`;
 
+    app.querySelectorAll(".slot[data-item]").forEach((b) =>
+      b.addEventListener("click", () => {
+        app.querySelectorAll(".slot.sel").forEach((x) => x.classList.remove("sel"));
+        b.classList.add("sel");
+        app.querySelector(".item-info").innerHTML = itemInfoHtml(b.dataset.item);
+      })
+    );
     const slider = document.getElementById("lvl");
     slider.addEventListener("input", () => (slider.previousElementSibling.querySelector("output").textContent = slider.value));
     slider.addEventListener("change", () => (location.hash = `#/${party.id}/${c.id}?lvl=${slider.value}`));
@@ -263,12 +323,12 @@
   function render() {
     const parties = window.PARTIES;
     if (!parties.length) { app.innerHTML = `<div class="parchment">No parties registered.</div>`; return; }
-    const { partyId, charId, lvl } = parseRoute();
+    const { partyId, charId, lvl, part } = parseRoute();
     const party = parties.find((p) => p.id === partyId) || parties[0];
     renderNav(party.id);
     const c = party.characters.find((x) => x.id === charId);
-    c ? renderCharacter(party, c, lvl) : renderParty(party);
-    const key = party.id + "/" + (c ? c.id : "");
+    c ? renderCharacter(party, c, lvl) : renderParty(party, part);
+    const key = party.id + "/" + (c ? c.id : "") + (part ? "?" + part : "");
     if (key !== lastKey) window.scrollTo(0, 0);
     lastKey = key;
   }
