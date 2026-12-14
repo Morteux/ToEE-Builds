@@ -1,4 +1,4 @@
-/* Renders parties and character sheets. Routes: #/<partyId> and #/<partyId>/<charId>?lvl=N */
+/* Renders parties. Routes: #/<party>[/route][?part=<quest>], #/<party>/party[/<char>][?lvl=N]. Old #/<party>/<char> links still work. */
 (function () {
   "use strict";
   const R = window.Rules;
@@ -12,9 +12,10 @@
 
   function parseRoute() {
     const [path, query] = location.hash.replace(/^#\/?/, "").split("?");
-    const [partyId, charId] = path.split("/");
+    let [partyId, tab, charId] = path.split("/");
+    if (tab && tab !== "route" && tab !== "party") { charId = tab; tab = "party"; }
     const params = new URLSearchParams(query || "");
-    return { partyId, charId, lvl: parseInt(params.get("lvl"), 10), part: params.get("part") };
+    return { partyId, tab: tab || "route", charId, lvl: parseInt(params.get("lvl"), 10), part: params.get("part") };
   }
 
   const ALIGNMENTS = [
@@ -26,7 +27,7 @@
   function renderNav() { nav.innerHTML = ""; }
 
   /* Party picker styled after the game's "Party Alignment" screen (art from the game's pc_creation UI). */
-  function alignmentWindow(current) {
+  function alignmentWindow(current, tab) {
     const byAlign = {};
     window.PARTIES.forEach((p) => { byAlign[p.partyAlignment] = byAlign[p.partyAlignment] || p; });
     const buttons = ALIGNMENTS.map((al, i) => {
@@ -40,8 +41,8 @@
         <h2 class="al-title">Party Alignment</h2>
         ${buttons}
         <div class="al-desc" aria-live="polite">${alignDesc(current)}</div>
-        <a class="al-foot l" href="#party-members">Party</a>
-        <a class="al-foot r" href="#guide">Guide</a>
+        <a class="al-foot l ${tab === "route" ? "on" : ""}" href="#/${current.id}/route">Route</a>
+        <a class="al-foot r ${tab === "party" ? "on" : ""}" href="#/${current.id}/party">Party</a>
       </section>`;
   }
 
@@ -54,7 +55,7 @@
 
   function portrait(c, party, active) {
     const cls = R.CLASSES[c.class];
-    return `<a class="portrait ${active ? "active" : ""}" href="#/${party.id}/${c.id}" title="${esc(c.name)}">
+    return `<a class="portrait ${active ? "active" : ""}" href="#/${party.id}/party/${c.id}" title="${esc(c.name)}" role="tab" aria-selected="${active}">
       ${c.portrait
         ? `<span class="frame-img"><img src="${esc(c.portrait)}" alt="" loading="lazy"></span>`
         : `<span class="glyph">${CLASS_GLYPH[c.class] || "●"}</span>`}
@@ -98,14 +99,14 @@
       const cur = c.current;
       const need = nxt[cur.level + 1];
       const pct = need ? Math.min(100, Math.round((cur.xp / need) * 100)) : 100;
-      return `<tr><td><a href="#/${party.id}/${c.id}">${esc(c.name)}</a></td>
+      return `<tr><td><a href="#/${party.id}/party/${c.id}">${esc(c.name)}</a></td>
         <td>${esc(R.CLASSES[c.class].name)} ${cur.level}</td>
         <td><div class="xpbar" title="${cur.xp.toLocaleString("en")} / ${need ? need.toLocaleString("en") : "—"} XP"><span style="width:${pct}%"></span></div>
           <small>${cur.xp.toLocaleString("en")}${need ? " / " + need.toLocaleString("en") + " XP for level " + (cur.level + 1) : " XP"}</small></td>
         <td>${mainWeaponHtml(party, c)}</td></tr>`;
     }).join("");
     return `<section class="parchment snapshot">
-        <h2>Where the party stands <small>${esc(snap.source)}</small></h2>
+        <h2>Levels and progress <small>${esc(snap.source)}</small></h2>
         <table class="ledger">
           <thead><tr><th>Name</th><th>Level</th><th>Experience</th><th>Main weapon</th></tr></thead>
           <tbody>${rows}</tbody>
@@ -135,7 +136,7 @@
     };
     const group = (title, list) => list && list.length ? `<h3>${title}</h3><div class="records">${list.map(card).join("")}</div>` : "";
     return `<section class="parchment">
-        <h2>Party records <small>${esc(rec.source)}</small></h2>
+        <h2>Journal records <small>${esc(rec.source)}</small></h2>
         ${group("Combat", rec.combat)}${group("Damage", rec.damage)}${group("Misc", rec.misc)}
       </section>`;
   }
@@ -167,9 +168,18 @@
       </button>`;
   }
 
+  function itemInfoHtml(id) {
+    const it = id && ITEMS[id];
+    if (!it) return `<p class="muted">Pick an item to see its details.</p>`;
+    const [desc, ...stats] = it.info.split(/\n\s*\n/);
+    return `<div class="ii-head"><img src="${esc(it.icon)}" alt=""><b>${esc(it.name)}</b></div>
+      ${it.info ? `<p>${esc(desc).replace(/\n/g, "<br>")}</p>${stats.length ? `<p class="ii-stats">${esc(stats.join("\n")).replace(/\n/g, "<br>")}</p>` : ""}` : `<p class="muted">No in-game description.</p>`}`;
+  }
+
+
   function equipmentHtml(party, c) {
     const eq = saveEq(party, c);
-    if (!eq) return "";
+    if (!eq) return `<p class="muted">No savegame for this party yet: nothing equipped to show.</p>`;
     const col = (list) => list.map((sl) => slotHtml(sl, eq.slots[sl])).join("");
     const first = eq.slots.weapon || Object.values(eq.slots)[0];
     return `<div class="paperdoll">
@@ -179,46 +189,85 @@
           <div class="pd-row">${col(BOTTOM)}</div>
         </div>
         <div class="pd-col">${col(RIGHT)}</div>
-        <div class="item-info" aria-live="polite">${itemInfoHtml(first && first[0])}</div>
       </div>
-      <h4>In the pack</h4>
-      <div class="pack">${eq.pack.map((e) => slotHtml("pack", e).replace('class="slot"', 'class="slot"')).join("")}</div>`;
+      <div class="item-info" aria-live="polite">${itemInfoHtml(first && first[0])}</div>`;
   }
 
-  function itemInfoHtml(id) {
-    const it = id && ITEMS[id];
-    if (!it) return `<p class="muted">Pick an item to see its details.</p>`;
-    const [desc, ...stats] = it.info.split(/\n\s*\n/);
-    return `<div class="ii-head"><img src="${esc(it.icon)}" alt=""><b>${esc(it.name)}</b></div>
-      ${it.info ? `<p>${esc(desc).replace(/\n/g, "<br>")}</p>${stats.length ? `<p class="ii-stats">${esc(stats.join("\n")).replace(/\n/g, "<br>")}</p>` : ""}` : `<p class="muted">No in-game description.</p>`}`;
+  /* Who holds an item (by proto id) in the latest save: { who, equipped } or null. */
+  function holderOf(party, proto, first) {
+    const all = party.saveEquipment || {};
+    for (const x of [first, ...party.characters.filter((y) => y !== first)]) {
+      const eq = all[x.id];
+      if (!eq) continue;
+      if (Object.values(eq.slots).some((e) => e[0] === proto)) return { who: x, equipped: true };
+      if (eq.pack.some((e) => e[0] === proto)) return { who: x, equipped: false };
+    }
+    return null;
   }
 
-  function currentHtml(c, party) {
+  function bisHtml(party, c) {
+    const list = party.bestInSlot && party.bestInSlot[c.id];
+    if (!list) return `<p class="muted">No target gear listed yet.</p>`;
+    return `<ul class="bis">${list.map((b) => {
+      const it = b.have && ITEMS[b.have];
+      const icon = (it && it.icon) || b.art;
+      const h = b.have && holderOf(party, b.have, c);
+      let state = "find", badge = "To find";
+      if (h && h.who === c) { state = "got"; badge = h.equipped ? "Equipped" : "In pack"; }
+      else if (h) { state = "party"; badge = `With ${h.who.name}`; }
+      const iconHtml = icon
+        ? (it ? `<button type="button" class="slot" data-item="${b.have}" title="${esc(it.name)}"><img src="${esc(icon)}" alt=""></button>`
+              : `<span class="slot"><img src="${esc(icon)}" alt=""></span>`)
+        : `<span class="slot empty"><span>${esc(SLOT_LABEL[b.slot] || b.slot)}</span></span>`;
+      return `<li class="bis-item ${state}">${iconHtml}
+          <div><small class="bis-slot">${esc(SLOT_LABEL[b.slot] || b.slot)}</small> <span class="badge ${state}">${esc(badge)}</span>
+          <b>${esc(b.name)}</b><p>${esc(b.where)}</p></div></li>`;
+    }).join("")}</ul>`;
+  }
+
+  function inventoryHtml(party, c) {
+    const eq = saveEq(party, c);
     const cur = c.current;
-    if (!cur) return "";
-    return `<section class="parchment wide current-state">
-        <h3>In the save now <small>level ${cur.level} · ${cur.xp.toLocaleString("en")} XP</small></h3>
-        ${equipmentHtml(party, c)}
-        <p><b>Skill ranks:</b> ${esc(cur.skills)}</p>
-        ${cur.spellbook ? `<h4>Spellbook</h4><ul class="gear">${cur.spellbook.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-        ${cur.note ? `<p class="note">${esc(cur.note)}</p>` : ""}
+    if (!eq && !cur) return "";
+    return `<section class="parchment" data-iiscope>
+        <h3>Inventory and save details${cur ? ` <small>level ${cur.level} · ${cur.xp.toLocaleString("en")} XP</small>` : ""}</h3>
+        ${eq && eq.pack.length ? `<div class="pack">${eq.pack.map((e) => slotHtml("pack", e)).join("")}</div>
+          <div class="item-info" aria-live="polite">${itemInfoHtml(eq.pack[0][0])}</div>` : `<p class="muted">Empty pack.</p>`}
+        ${cur ? `<p><b>Skill ranks:</b> ${esc(cur.skills)}</p>` : ""}
+        ${cur && cur.spellbook ? `<h4>Spellbook</h4><ul class="gear">${cur.spellbook.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+        ${cur && cur.note ? `<p class="note">${esc(cur.note)}</p>` : ""}
       </section>`;
   }
 
-  function renderParty(party, partParam) {
+  /* ---------- Route tab ---------- */
+  function routeHtml(party, partParam) {
     const quests = party.quests || [];
+    if (!quests.length) {
+      return `<section class="parchment">
+          <h2>Route <small>${esc(party.name)}</small></h2>
+          <p>No route yet: this party hasn't been started. The build of every member is in the <a href="#/${party.id}/party">Party</a> tab.</p>
+          ${party.notes ? `<ul class="tips">${party.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
+        </section>`;
+    }
     const firstOpen = quests.find((q) => loadDone(party, q).length < q.steps.length) || quests[quests.length - 1];
     const page = quests.find((q) => q.id === partParam) || firstOpen;
     const pi = quests.indexOf(page);
-    const pager = quests.length > 1 ? `<nav class="pager" aria-label="Guide parts">
-        ${pi > 0 ? `<a class="pg-step" href="#/${party.id}?part=${esc(quests[pi - 1].id)}">← Previous</a>` : `<span class="pg-step off">← Previous</span>`}
-        ${quests.map((q, i) => `<a class="pg ${q === page ? "active" : ""} ${q.status === "done" ? "done" : ""}" href="#/${party.id}?part=${esc(q.id)}" title="${esc(q.title)}">Part ${i + 1}${q.status === "done" ? " ✓" : ""}</a>`).join("")}
-        ${pi < quests.length - 1 ? `<a class="pg-step" href="#/${party.id}?part=${esc(quests[pi + 1].id)}">Next →</a>` : `<span class="pg-step off">Next →</span>`}
+    const href = (q) => `#/${party.id}/route?part=${esc(q.id)}`;
+    const pager = quests.length > 1 ? `<nav class="pager" aria-label="Route parts">
+        ${pi > 0 ? `<a class="pg-step" href="${href(quests[pi - 1])}">← Previous</a>` : `<span class="pg-step off">← Previous</span>`}
+        ${quests.map((q, i) => `<a class="pg ${q === page ? "active" : ""} ${q.status === "done" ? "done" : ""}" href="${href(q)}" title="${esc(q.title)}">Part ${i + 1}${q.status === "done" ? " ✓" : ""}</a>`).join("")}
+        ${pi < quests.length - 1 ? `<a class="pg-step" href="${href(quests[pi + 1])}">Next →</a>` : `<span class="pg-step off">Next →</span>`}
       </nav>` : "";
-    app.innerHTML = `
-      ${alignmentWindow(party)}
-      <section class="portraits" id="party-members">${party.characters.map((c) => portrait(c, party, false)).join("")}</section>
-      <section class="parchment">
+    return `<section class="parchment route-head">
+        <h2>Route <small>${esc(party.name)}</small></h2>
+        <p class="toc">${quests.map((q, i) => `<a href="${href(q)}" class="${q === page ? "here-part" : ""}">${i + 1}. ${esc(q.title)}</a>`).join(" · ")}</p>
+      </section>
+      <div id="guide">${pager}${questHtml(party, page)}${pager}</div>`;
+  }
+
+  /* ---------- Party tab ---------- */
+  function partyInfoHtml(party) {
+    return `<section class="parchment">
         <h2>${esc(party.name)}</h2>
         <p class="meta">Save: ${esc(party.save)} · Party alignment: ${esc(party.partyAlignment)} · Plan to level ${party.levelCap}</p>
         <p>${esc(party.summary)}</p>
@@ -226,60 +275,31 @@
         <table class="ledger">
           <thead><tr><th>Name</th><th>Race / Class</th><th>Alignment</th><th>Role</th></tr></thead>
           <tbody>${party.characters.map((c) => `
-            <tr><td><a href="#/${party.id}/${c.id}">${esc(c.name)}</a></td>
+            <tr><td><a href="#/${party.id}/party/${c.id}">${esc(c.name)}</a></td>
             <td>${esc(R.RACES[c.race].name)}${c.raceNote ? "*" : ""} ${esc(R.CLASSES[c.class].name)}</td>
             <td>${esc(c.alignment)}</td><td>${esc(c.role)}</td></tr>`).join("")}
           </tbody>
         </table>
-        ${quests.length > 1 ? `<p class="toc">Guide: ${quests.map((q, i) => `<a href="#/${party.id}?part=${esc(q.id)}" data-jump="${esc(q.id)}">${i + 1}. ${esc(q.title)}</a>`).join(" · ")}</p>` : ""}
-      </section>
-      ${snapshotHtml(party)}
-      ${recordsHtml(party)}
-      <div id="guide">${pager}${page ? `<div id="quest-${esc(page.id)}">${questHtml(party, page)}</div>` : ""}${pager}</div>`;
-
-    if (partParam) requestAnimationFrame(() => document.getElementById("guide").scrollIntoView());
-    const desc = app.querySelector(".al-desc");
-    app.querySelectorAll(".al-btn").forEach((b) => {
-      const p = window.PARTIES.find((x) => x.id === b.dataset.party);
-      b.addEventListener("mouseenter", () => (desc.innerHTML = alignDesc(p, b.dataset.al)));
-      b.addEventListener("focus", () => (desc.innerHTML = alignDesc(p, b.dataset.al)));
-      b.addEventListener("mouseleave", () => (desc.innerHTML = alignDesc(party)));
-    });
-    app.querySelectorAll(".al-foot").forEach((a) =>
-      a.addEventListener("click", (e) => {
-        e.preventDefault();
-        const t = document.querySelector(a.getAttribute("href"));
-        if (t) t.scrollIntoView({ behavior: "smooth" });
-      })
-    );
-    app.querySelectorAll("input[data-step]").forEach((box) =>
-      box.addEventListener("change", () => {
-        const q = quests.find((x) => x.id === box.dataset.quest);
-        const i = Number(box.dataset.step);
-        const cur = new Set(loadDone(party, q));
-        box.checked ? cur.add(i) : cur.delete(i);
-        localStorage.setItem(storageKey(party, q), JSON.stringify([...cur]));
-        box.closest("li").classList.toggle("done", box.checked);
-      })
-    );
+      </section>`;
   }
 
-  function renderCharacter(party, c, lvlParam) {
+  function characterHtml(party, c, lvlParam) {
     const max = c.levels.length;
     const lvl = Math.min(Math.max(lvlParam || (c.current && c.current.level) || max, 1), max);
     const s = R.snapshot(c, lvl);
     const cls = R.CLASSES[c.class];
     const race = R.RACES[c.race];
+    const base = `#/${party.id}/party/${c.id}`;
 
     const abilityRows = R.ABILITIES.map((a) => {
-      const base = c.base[a];
+      const b = c.base[a];
       const raceAdj = race.adj[a] || 0;
       const v = s.scores[a];
-      return `<div class="stat ${v !== base ? "changed" : ""}">
+      return `<div class="stat ${v !== b ? "changed" : ""}">
         <span class="abbr">${a.toUpperCase()}</span>
         <span class="val">${v}</span>
         <span class="mod">${R.fmt(R.mod(v))}</span>
-        <span class="base" title="Base ${base}${raceAdj ? ", racial " + R.fmt(raceAdj) : ""}">base ${base}${raceAdj ? " " + R.fmt(raceAdj) : ""}</span>
+        <span class="base" title="Base ${b}${raceAdj ? ", racial " + R.fmt(raceAdj) : ""}">base ${b}${raceAdj ? " " + R.fmt(raceAdj) : ""}</span>
       </div>`;
     }).join("");
 
@@ -291,7 +311,7 @@
       (e.features || []).forEach((f) => bits.push(`<span class="tag feature">${esc(f)}</span>`));
       const saveLvl = c.current && c.current.level === n;
       return `<tr class="${n <= lvl ? "reached" : "future"} ${n === lvl ? "current" : ""} ${saveLvl ? "in-save" : ""}">
-        <td class="lv"><a href="#/${party.id}/${c.id}?lvl=${n}">${n}</a>${saveLvl ? `<span class="here" title="Level in the latest save">save</span>` : ""}</td>
+        <td class="lv"><a href="${base}?lvl=${n}">${n}</a>${saveLvl ? `<span class="here" title="Level in the latest save">save</span>` : ""}</td>
         <td>${bits.join(" ") || "<span class='muted'>—</span>"}${e.note ? `<div class="note">${esc(e.note)}</div>` : ""}</td>
       </tr>`;
     }).join("");
@@ -302,15 +322,15 @@
           <tr class="${sp.level <= lvl ? "reached" : "future"}"><td class="lv">${sp.level}</td><td>${esc(sp.list)}</td></tr>`).join("")}
         </tbody></table></section>` : "";
 
-    app.innerHTML = `
-      <section class="portraits">${party.characters.map((x) => portrait(x, party, x.id === c.id)).join("")}</section>
-      <p class="crumb"><a href="#/${party.id}">← ${esc(party.name)}</a></p>
-      <div class="sheet">
+    const bisSrc = party.bestInSlot && party.bestInSlot.sources;
+    const saveNote = c.current ? `level ${c.current.level} in the save` : "no save yet";
+
+    return `<div class="sheet" id="char" role="tabpanel">
         <section class="parchment head">
           ${c.portrait ? `<span class="frame-img big"><img src="${esc(c.portrait)}" alt="Portrait of ${esc(c.name)}"></span>` : ""}
-          <h2>${esc(c.name)} <small>${esc(race.name)} ${esc(cls.name)} ${lvl}</small></h2>
+          <h2>${esc(c.name)}${c.leader ? " ♛" : ""} <small>${esc(race.name)} ${esc(cls.name)} ${lvl}</small></h2>
           <p class="meta">${esc(c.alignment)} · ${esc(c.deity)}${c.domains ? " · " + esc(c.domains) : ""}</p>
-          <p class="role">${esc(c.role)}</p>
+          <p class="role"><b>Role in the party:</b> ${esc(c.role)}</p>
           ${c.raceNote ? `<p class="note">* ${esc(c.raceNote)}</p>` : ""}
           <div class="level-pick">
             <label for="lvl">Level <output>${lvl}</output></label>
@@ -318,7 +338,21 @@
           </div>
         </section>
 
+        <section class="parchment wide">
+          <h3>Build guide: what to pick at each level</h3>
+          <table class="ledger prog"><tbody>${progression}</tbody></table>
+        </section>
+
+        <section class="parchment wide gear-compare" data-iiscope>
+          <div class="gear-cols">
+            <div><h3>Current gear <small>${esc(saveNote)}</small></h3>${equipmentHtml(party, c)}</div>
+            <div><h3>Best in slot <small>in-game, level ${party.levelCap}</small></h3>${bisHtml(party, c)}</div>
+          </div>
+          ${bisSrc ? `<p class="note">${esc(bisSrc)}</p>` : ""}
+        </section>
+
         <section class="parchment stats">
+          <h3>Stats at level ${lvl}</h3>
           <div class="abilities">${abilityRows}</div>
           <div class="derived">
             <div><span>HP (avg)</span><b>${s.hp}</b></div>
@@ -332,7 +366,7 @@
         </section>
 
         <section class="parchment">
-          <h3>Equipment plan</h3>
+          <h3>Build notes</h3>
           ${c.weaponArt || c.goalWeaponArt ? `<div class="weapon-art">
             ${c.weaponArt ? `<figure><img class="item-icon" src="${esc(c.weaponArt.src)}" alt=""><figcaption>${esc(c.weaponArt.name)}<br><small>now</small></figcaption></figure>` : ""}
             ${c.goalWeaponArt ? `<span class="arrow">→</span><figure><img class="item-icon" src="${esc(c.goalWeaponArt.src)}" alt=""><figcaption>${esc(c.goalWeaponArt.name)}<br><small>goal</small></figcaption></figure>` : ""}
@@ -343,39 +377,82 @@
           ${c.tips ? `<ul class="tips">${c.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
         </section>
 
-        ${currentHtml(c, party)}
-
-        <section class="parchment wide">
-          <h3>Level progression</h3>
-          <table class="ledger prog"><tbody>${progression}</tbody></table>
-        </section>
         ${spells}
+        ${inventoryHtml(party, c)}
       </div>`;
+  }
 
+  function partyTabHtml(party, c, lvl) {
+    return `${recordsHtml(party)}
+      ${partyInfoHtml(party)}
+      ${snapshotHtml(party)}
+      <section class="portraits char-tabs" id="char-tabs" role="tablist" aria-label="Party members">
+        ${party.characters.map((x) => portrait(x, party, x === c)).join("")}
+      </section>
+      ${characterHtml(party, c, lvl)}`;
+  }
+
+  /* ---------- Page ---------- */
+  function bind(party, c) {
+    const desc = app.querySelector(".al-desc");
+    app.querySelectorAll(".al-btn").forEach((b) => {
+      const p = window.PARTIES.find((x) => x.id === b.dataset.party);
+      b.addEventListener("mouseenter", () => (desc.innerHTML = alignDesc(p, b.dataset.al)));
+      b.addEventListener("focus", () => (desc.innerHTML = alignDesc(p, b.dataset.al)));
+      b.addEventListener("mouseleave", () => (desc.innerHTML = alignDesc(party)));
+    });
+    app.querySelectorAll("input[data-step]").forEach((box) =>
+      box.addEventListener("change", () => {
+        const q = party.quests.find((x) => x.id === box.dataset.quest);
+        const i = Number(box.dataset.step);
+        const cur = new Set(loadDone(party, q));
+        box.checked ? cur.add(i) : cur.delete(i);
+        localStorage.setItem(storageKey(party, q), JSON.stringify([...cur]));
+        box.closest("li").classList.toggle("done", box.checked);
+      })
+    );
     app.querySelectorAll(".slot[data-item]").forEach((b) =>
       b.addEventListener("click", () => {
-        app.querySelectorAll(".slot.sel").forEach((x) => x.classList.remove("sel"));
+        const scope = b.closest("[data-iiscope]");
+        scope.querySelectorAll(".slot.sel").forEach((x) => x.classList.remove("sel"));
         b.classList.add("sel");
-        app.querySelector(".item-info").innerHTML = itemInfoHtml(b.dataset.item);
+        scope.querySelector(".item-info").innerHTML = itemInfoHtml(b.dataset.item);
       })
     );
     const slider = document.getElementById("lvl");
-    slider.addEventListener("input", () => (slider.previousElementSibling.querySelector("output").textContent = slider.value));
-    slider.addEventListener("change", () => (location.hash = `#/${party.id}/${c.id}?lvl=${slider.value}`));
+    if (slider && c) {
+      slider.addEventListener("input", () => (slider.previousElementSibling.querySelector("output").textContent = slider.value));
+      slider.addEventListener("change", () => (location.hash = `#/${party.id}/party/${c.id}?lvl=${slider.value}`));
+    }
   }
 
-  let lastKey = null;
+  let last = {};
   function render() {
     const parties = window.PARTIES;
     if (!parties.length) { app.innerHTML = `<div class="parchment">No parties registered.</div>`; return; }
-    const { partyId, charId, lvl, part } = parseRoute();
+    const { partyId, tab, charId, lvl, part } = parseRoute();
     const party = parties.find((p) => p.id === partyId) || parties[0];
     renderNav(party.id);
-    const c = party.characters.find((x) => x.id === charId);
-    c ? renderCharacter(party, c, lvl) : renderParty(party, part);
-    const key = party.id + "/" + (c ? c.id : "") + (part ? "?" + part : "");
-    if (key !== lastKey) window.scrollTo(0, 0);
-    lastKey = key;
+    const c = tab === "party"
+      ? party.characters.find((x) => x.id === charId) || party.characters.find((x) => x.leader) || party.characters[0]
+      : null;
+    const tabs = `<nav class="main-tabs" role="tablist">
+        <a role="tab" aria-selected="${tab === "route"}" class="${tab === "route" ? "on" : ""}" href="#/${party.id}/route">Route</a>
+        <a role="tab" aria-selected="${tab === "party"}" class="${tab === "party" ? "on" : ""}" href="#/${party.id}/party">Party</a>
+      </nav>`;
+    app.innerHTML = alignmentWindow(party, tab) + tabs + (tab === "party" ? partyTabHtml(party, c, lvl) : routeHtml(party, part));
+    bind(party, c);
+
+    const page = party.id + "/" + tab;
+    if (page !== last.page) {
+      if (tab === "party" && charId) document.getElementById("char-tabs").scrollIntoView();
+      else window.scrollTo(0, 0);
+    } else if (tab === "route" && part !== last.part) {
+      document.getElementById("guide").scrollIntoView();
+    } else if (c && c.id !== last.char) {
+      document.getElementById("char-tabs").scrollIntoView({ behavior: "smooth" });
+    }
+    last = { page, part, char: c && c.id };
   }
 
   window.addEventListener("hashchange", render);

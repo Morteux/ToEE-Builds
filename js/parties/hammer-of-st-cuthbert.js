@@ -198,3 +198,44 @@ window.PARTY_DATA["hammer-of-st-cuthbert"] = {
     },
   ],
 };
+
+/* Best-in-slot target gear inside the game (level 10 cap). */
+window.PARTY_DATA["hammer-of-st-cuthbert"].bestInSlot = {
+  sources: "Item locations from the Sorcerer's Place item lists.",
+  aldric: [
+    { slot: "weapon", name: "Greatsword enchanted by Pimble", where: "Craft Magic Arms and Armor. Alternative: the Holy Sword +1 from the quest 'Sweeping Her off Her Feet', with Hedrack's Shield +3." },
+    { slot: "armor", name: "Hedrack's Full Plate +3", where: "Hedrack, Temple Dungeon Level 4." },
+    { slot: "boots", name: "Boots of Speed", where: "Barkinar, Temple Dungeon Level 4." },
+    { slot: "cloak", name: "Cloak of Resistance +2", where: "The Commander, Temple Dungeon Level 2 (area #9)." },
+    { slot: "ring1", name: "Ring of Protection +2", where: "Senshock, Temple Dungeon Level 4 (area #11)." },
+    { slot: "ring2", name: "Ring of Freedom of Movement", where: "Lareth, Moathouse dungeon." },
+  ],
+  brannoc: [
+    { slot: "weapon", name: "Holy Mace +1", where: "Calmert, Church of St. Cuthbert in Hommlet." },
+    { slot: "armor", name: "Full Plate +1", where: "Belsornig (Water Temple) or Barkinar (Level 4)." },
+    { slot: "shield", name: "Steel Shield +2", where: "Random temple treasure, or have Pimble enchant one with Craft Magic Arms and Armor." },
+    { slot: "necklace", name: "Scarab of Proof Against Poison", where: "Skole, in Nulb." },
+    { slot: "ring1", name: "Ring of Protection +2", where: "Orc Lieutenant, Temple Dungeon Level 2 (area #9)." },
+  ],
+  sela: [
+    { slot: "bracers", name: "Bracers of Armor +3", where: "Lodriss, in Nulb." },
+    { slot: "necklace", name: "Amulet of Wisdom", where: "Fire Node (area #6)." },
+    { slot: "gloves", name: "Gloves of Dexterity +4", where: "Random temple treasure, or craft it with Craft Wondrous Item." },
+    { slot: "cloak", name: "Cloak of Resistance +1", where: "Skole (Nulb) or Kelno (Air Temple)." },
+    { slot: "ring1", name: "Ring of Protection +1", where: "Random temple treasure, or craft it with Craft Wondrous Item." },
+  ],
+  pimble: [
+    { slot: "helm", name: "Headband of Intellect +4", where: "Earth Node (area #11)." },
+    { slot: "bracers", name: "Bracers of Armor +5", where: "Senshock, Temple Dungeon Level 4." },
+    { slot: "robes", name: "Senshock's Robes", where: "Senshock, Temple Dungeon Level 4. Spell resistance 16." },
+    { slot: "ring1", name: "Ring of Protection +2", where: "Whichever copy Aldric doesn't wear." },
+  ],
+  tobin: [
+    { slot: "weapon", name: "Light Crossbow +1 or better", art: "img/items/light-crossbow.webp", where: "Have Pimble enchant his masterwork crossbow (Craft Magic Arms and Armor). Wonnilon's repeating crossbow (Scorrp, Level 3) needs a feat Tobin doesn't take." },
+    { slot: "armor", name: "Blue Elven Chain", where: "Smigmal Redhand, Temple Dungeon Level 3." },
+    { slot: "gloves", name: "Gloves of Dexterity +2", where: "Random temple treasure, or craft it with Craft Wondrous Item." },
+    { slot: "cloak", name: "Cloak of Elvenkind", where: "Random temple treasure, or craft it with Craft Wondrous Item." },
+    { slot: "boots", name: "Boots of Elvenkind", where: "Random temple treasure, or craft it with Craft Wondrous Item." },
+    { slot: "ring1", name: "Ring of Invisibility", where: "Random temple treasure." },
+  ],
+};

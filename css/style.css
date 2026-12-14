@@ -416,3 +416,41 @@ a:hover { color: #a8321f; }
 .al-foot:hover { background-image: url("../img/ui/align/alignment_button_hovered.webp"); color: #fff; }
 .al-foot.l { left: calc(105 / 483 * 100%); }
 .al-foot.r { left: calc(266 / 483 * 100%); }
+
+/* ---------- Main tabs: Route | Party ---------- */
+.main-tabs { display: flex; justify-content: center; gap: 0; margin: 10px auto 16px; border-bottom: 3px solid var(--bronze); max-width: 520px; }
+.main-tabs a {
+  flex: 1; text-align: center; text-decoration: none;
+  font-family: var(--font-head); font-size: 1.15rem; letter-spacing: .08em; text-transform: uppercase;
+  padding: 10px 18px; margin: 0 4px -3px; color: var(--parch-dark);
+  background: linear-gradient(var(--leather-2), var(--leather));
+  border: 3px solid var(--bronze); border-bottom: none; border-radius: 6px 6px 0 0;
+}
+.main-tabs a:hover { color: var(--bronze-hi); }
+.main-tabs a.on { color: var(--ink); background: linear-gradient(#efe0bb, var(--parch)); }
+.al-foot.on { background-image: url("../img/ui/align/alignment_button_active.webp"); color: #fff; font-weight: 700; }
+.route-head .toc { margin: 4px 0 0; }
+.route-head .toc a.here-part { font-weight: 700; text-decoration: none; }
+
+/* ---------- Character tabs ---------- */
+.char-tabs { margin-top: 22px; padding-top: 10px; border-top: 2px solid rgba(176,141,87,.5); }
+.parchment .role { font-size: 1.05rem; }
+
+/* ---------- Current gear vs best in slot ---------- */
+.gear-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 22px; }
+.gear-cols > div + div { border-left: 1px solid rgba(107,83,50,.4); padding-left: 22px; }
+@media (max-width: 900px) { .gear-cols { grid-template-columns: 1fr; } .gear-cols > div + div { border-left: 0; padding-left: 0; } }
+.gear-compare .paperdoll { grid-template-columns: auto auto auto; justify-content: center; }
+.gear-compare .item-info { margin-top: 12px; max-height: 260px; }
+[data-iiscope] > .item-info { margin-top: 10px; max-height: 260px; }
+.bis { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.bis-item { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; }
+.bis-item .slot { width: 60px; height: 60px; }
+.bis-item .slot img { width: 52px; height: 52px; }
+.bis-item b { display: block; font-family: var(--font-head); color: var(--ink); }
+.bis-item p { margin: 2px 0 0; font-size: .9rem; color: var(--ink-soft); }
+.bis-slot { font-family: var(--font-head); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); font-size: .7rem; }
+.bis-item .badge { font-size: .7rem; vertical-align: middle; }
+.badge.got { background: var(--green); color: #e8f3d8; }
+.badge.party { background: #6b5332; color: var(--parch); }
+.badge.find { background: var(--blood); color: var(--parch); }
