@@ -3,7 +3,6 @@
   "use strict";
   const R = window.Rules;
   const app = document.getElementById("app");
-  const nav = document.getElementById("party-nav");
 
   const esc = (s) =>
     String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -24,7 +23,6 @@
     "Lawful Evil", "Neutral Evil", "Chaotic Evil",
   ];
 
-  function renderNav() { nav.innerHTML = ""; }
 
   /* Party picker styled after the game's "Party Alignment" screen (art from the game's pc_creation UI). */
   function alignmentWindow(current, tab) {
@@ -111,10 +109,7 @@
           <thead><tr><th>Name</th><th>Level</th><th>Experience</th><th>Main weapon</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
-        <div class="cols">
-          <div><h3>Done so far</h3><ul>${(snap.progress || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
-          <div><h3>Up next</h3><ul>${(snap.next || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
-        </div>
+        ${snap.next && snap.next.length ? `<h3>Up next</h3><ul class="next">${snap.next.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
       </section>`;
   }
 
@@ -260,7 +255,7 @@
       </nav>` : "";
     return `<section class="parchment route-head">
         <h2>Route <small>${esc(party.name)}</small></h2>
-        <p class="toc">${quests.map((q, i) => `<a href="${href(q)}" class="${q === page ? "here-part" : ""}">${i + 1}. ${esc(q.title)}</a>`).join(" · ")}</p>
+        <ol class="toc">${quests.map((q) => `<li class="${q.status === "done" ? "done" : ""}"><a href="${href(q)}" class="${q === page ? "here-part" : ""}">${esc(q.title)}</a>${q.status === "done" ? " ✓" : ""}</li>`).join("")}</ol>
       </section>
       <div id="guide">${pager}${questHtml(party, page)}${pager}</div>`;
   }
@@ -382,14 +377,21 @@
       </div>`;
   }
 
+  /* "Select whole party" button: art from the game's utility bar (utility_bar_ui/selectparty). */
+  function wholePartyTab(party, active) {
+    return `<a class="portrait whole ${active ? "active" : ""}" href="#/${party.id}/party" title="Whole party" role="tab" aria-selected="${active}">
+      <span class="sp-icon"></span>
+      <span class="pname">Party</span>
+      <span class="pclass">${esc(party.name)}</span>
+    </a>`;
+  }
+
   function partyTabHtml(party, c, lvl) {
-    return `${recordsHtml(party)}
-      ${partyInfoHtml(party)}
-      ${snapshotHtml(party)}
-      <section class="portraits char-tabs" id="char-tabs" role="tablist" aria-label="Party members">
+    const bar = `<section class="portraits char-tabs" id="char-tabs" role="tablist" aria-label="Party members">
+        ${wholePartyTab(party, !c)}
         ${party.characters.map((x) => portrait(x, party, x === c)).join("")}
-      </section>
-      ${characterHtml(party, c, lvl)}`;
+      </section>`;
+    return bar + (c ? characterHtml(party, c, lvl) : `${partyInfoHtml(party)}${snapshotHtml(party)}${recordsHtml(party)}`);
   }
 
   /* ---------- Page ---------- */
@@ -432,27 +434,19 @@
     if (!parties.length) { app.innerHTML = `<div class="parchment">No parties registered.</div>`; return; }
     const { partyId, tab, charId, lvl, part } = parseRoute();
     const party = parties.find((p) => p.id === partyId) || parties[0];
-    renderNav(party.id);
-    const c = tab === "party"
-      ? party.characters.find((x) => x.id === charId) || party.characters.find((x) => x.leader) || party.characters[0]
-      : null;
-    const tabs = `<nav class="main-tabs" role="tablist">
-        <a role="tab" aria-selected="${tab === "route"}" class="${tab === "route" ? "on" : ""}" href="#/${party.id}/route">Route</a>
-        <a role="tab" aria-selected="${tab === "party"}" class="${tab === "party" ? "on" : ""}" href="#/${party.id}/party">Party</a>
-      </nav>`;
-    app.innerHTML = alignmentWindow(party, tab) + tabs + (tab === "party" ? partyTabHtml(party, c, lvl) : routeHtml(party, part));
+    const c = tab === "party" ? party.characters.find((x) => x.id === charId) || null : null;
+    app.innerHTML = alignmentWindow(party, tab) + (tab === "party" ? partyTabHtml(party, c, lvl) : routeHtml(party, part));
     bind(party, c);
 
     const page = party.id + "/" + tab;
     if (page !== last.page) {
-      if (tab === "party" && charId) document.getElementById("char-tabs").scrollIntoView();
-      else window.scrollTo(0, 0);
+      window.scrollTo(0, 0);
     } else if (tab === "route" && part !== last.part) {
       document.getElementById("guide").scrollIntoView();
-    } else if (c && c.id !== last.char) {
+    } else if ((c ? c.id : "") !== last.char) {
       document.getElementById("char-tabs").scrollIntoView({ behavior: "smooth" });
     }
-    last = { page, part, char: c && c.id };
+    last = { page, part, char: c ? c.id : "" };
   }
 
   window.addEventListener("hashchange", render);
