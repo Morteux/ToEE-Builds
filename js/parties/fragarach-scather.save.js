@@ -1,10 +1,5 @@
-/* Generated from the latest savegame (slot 96). Item names, descriptions and icons come from the game's own data files. */
+/* Generated from the latest savegame (slot 133). Item names, descriptions and icons come from the game's own data files. */
 window.ITEMS = {
- "4010": {
-  "name": "Greatsword",
-  "info": "Melee Weapon | A large sized metal sword that can be wielded with two hands.\n\nTo Hit Bonus: 0\nDamage: 2d6\nDamage Type: Slashing\nCritical Range: 19-20/x2\nWeapon Proficiency: Martial, Greatsword",
-  "icon": "img/items/inv/4010.webp"
- },
  "4016": {
   "name": "Scather",
   "info": "Melee Weapon | A medium sized metal sword that can be wielded with one or two hands, depending on proficiency.  Scather is a magic bastard sword that is both Anarchic and Holy.  If the wielder is non-evil, it never misses and adds +4 to damage, which doubles to +8 if the target is evil and the wielder is CN, CG, or NG.  For CG wielders, it provides free unlimited Attacks of Opportunity against any opponent making a melee attack against the wielder, and CN wielders get one such free AoO per round.\n\nEnchanted\nEnhancement Bonus: +4\nTo Hit Bonus: +4\nDamage: 1d10+4\nDamage Type: Slashing\nCritical Range: 19-20/x2\nWeapon Proficiency: Martial/Exotic, Bastard Sword",
@@ -20,45 +15,10 @@ window.ITEMS = {
   "info": "Melee/Thrown Weapon | A tiny sized metal knife that can be wielded with one hand and thrown.  Your Strength modifier applies to damage rolls when you use thrown weapons.\n\nEnchanted\nEnhancement Bonus: +2\nTo Hit Bonus: +2\nDamage: 1d4+2\nDamage Type: Piercing and Slashing\nCritical Range: 19-20/x2\nWeapon Proficiency: Simple, Dagger",
   "icon": "img/items/inv/4057.webp"
  },
- "4077": {
-  "name": "Warhammer",
-  "info": "Melee Weapon | A medium sized metal hammer that can be wielded with one or two hands.\n\n\nTo Hit Bonus: 0\nDamage: 1d8\nDamage Type: Bludgeoning\nCritical Range: 20/x3\nWeapon Proficiency: Martial, Warhammer",
-  "icon": "img/items/inv/4077.webp"
- },
- "4087": {
-  "name": "Longbow",
-  "info": "Missile Weapon, fires arrows | A large sized wooden bow that can be wielded with two hands.\n\nTo Hit Bonus: 0\nDamage: 1d8\nDamage Type: Piercing\nCritical Range: 20/x3\nRange Increment: 100 feet\nWeapon Proficiency: Martial, Longbow",
-  "icon": "img/items/inv/4087.webp"
- },
  "4096": {
   "name": "Light Crossbow",
   "info": "Missile Weapon, fires bolts | A medium sized wooden bow that can be wielded with two hands.\n\nTo Hit Bonus: 0\nDamage: 1d8\nDamage Type: Piercing\nCritical Range: 19-20/x2\nRange Increment: 80 feet\nWeapon Proficiency: Simple, Light Crossbow",
   "icon": "img/items/inv/4096.webp"
- },
- "4097": {
-  "name": "Heavy Crossbow",
-  "info": "Missile Weapon, fires bolts | A large sized wooden bow that can be wielded with two hands.\n\nTo Hit Bonus: 0\nDamage: 1d10\nDamage Type: Piercing\nCritical Range: 19-20/x2\nRange Increment: 120 feet\nWeapon Proficiency: Simple, Heavy Crossbow",
-  "icon": "img/items/inv/4097.webp"
- },
- "4113": {
-  "name": "Guisarme",
-  "info": "Reach Weapon | A large sized metal polearm that can be wielded with two hands.  You can strike opponents 10 feet away while wielding a reach weapon.\n\nTo Hit Bonus: 0\nDamage: 2d4\nDamage Type: Slashing\nCritical Range: 20/x3\nWeapon Proficiency: Martial, Guisarme",
-  "icon": "img/items/inv/4113.webp"
- },
- "4116": {
-  "name": "Shortspear",
-  "info": "Melee/Thrown Weapon | A medium sized wooden spear that can be wielded with one hand and thrown.  Your Strength modifier applies to damage rolls when you use thrown weapons.\n\nTo Hit Bonus: 0\nDamage: 1d6\nDamage Type: Piercing\nCritical Range: 20/x2\nRange Increment: 20 feet\nWeapon Proficiency: Simple, Shortspear",
-  "icon": "img/items/inv/4116.webp"
- },
- "4118": {
-  "name": "Glaive",
-  "info": "Reach Weapon | A large sized metal polearm that can be wielded with two hands.  You can strike opponents 10 feet away while wielding a reach weapon.\n\nTo Hit Bonus: 0\nDamage: 1d10\nDamage Type: Slashing\nCritical Range: 20/x3\nWeapon Proficiency: Martial, Glaive",
-  "icon": "img/items/inv/4118.webp"
- },
- "4121": {
-  "name": "Spear +1",
-  "info": "Melee/Thrown Weapon | A large sized wooden spear that can be wielded with two hands and thrown.  Your Strength modifier applies to damage rolls when you use thrown weapons.\n\nEnchanted\nEnhancement Bonus: +1\nTo Hit Bonus: +1\nDamage: 1d8+1\nDamage Type: Piercing\nCritical Range: 20/x2\nRange Increment: 20 feet\nWeapon Proficiency: Simple, Spear",
-  "icon": "img/items/inv/4121.webp"
  },
  "4175": {
   "name": "Masterwork Warhammer",
@@ -70,21 +30,6 @@ window.ITEMS = {
   "info": "Missile Weapon, fires bolts | A medium sized wooden bow that can be wielded with two hands.\n\nMasterwork\nTo Hit Bonus: +1\nDamage: 1d8\nDamage Type: Piercing\nCritical Range: 19-20/x3\nRange Increment: 80 feet\nWeapon Proficiency: Simple, Light Crossbow",
   "icon": "img/items/inv/4177.webp"
  },
- "4185": {
-  "name": "Masterwork Glaive",
-  "info": "Reach Weapon | A large sized metal polearm that can be wielded with two hands.  You can strike opponents 10 feet away while wielding a reach weapon.\n\nMasterwork\nTo Hit Bonus: +1\nDamage: 1d10\nDamage Type: Slashing\nCritical Range: 20/x3\nWeapon Proficiency: Martial, Glaive",
-  "icon": "img/items/inv/4185.webp"
- },
- "4186": {
-  "name": "Masterwork Ranseur",
-  "info": "Reach Weapon | A large sized metal polearm that can be wielded with two hands.  You can strike opponents 10 feet away while wielding a reach weapon.\n\nMasterwork\nTo Hit Bonus: +1\nDamage: 2d4\nDamage Type: Piercing\nCritical Range: 20/x3\nWeapon Proficiency: Martial, Ranseur",
-  "icon": "img/items/inv/4186.webp"
- },
- "4206": {
-  "name": "Masterwork Maul",
-  "info": "Melee Weapon | A large sized wooden hammer that can be wielded with two hands.\n\nMasterwork\nTo Hit Bonus: +1\nDamage: 1d10\nDamage Type: Bludgeoning\nCritical Range: 20/x3\nWeapon Proficiency: Martial, Warhammer",
-  "icon": "img/items/inv/4206.webp"
- },
  "4217": {
   "name": "Moradin's Soul Hammer +1",
   "info": "Melee Weapon | A medium sized metal hammer that can be wielded with one or two hands.\n\nEnchanted\nEnhancement Bonus: +1\nTo Hit Bonus: +1\nDamage: 1d12+1\nDamage Type: Bludgeoning\nAdditional Damage: 2d6 Holy damage to evil-aligned creatures, 2d6 Axiomatic damage to chaotic-aligned creatures\nCritical Range: 20/x3\nSpecial: Defending (allows the user to add the Enhancement Bonus to his Armor Class instead of attack rolls)\nWeapon Proficiency: Martial, Warhammer",
@@ -95,20 +40,10 @@ window.ITEMS = {
   "info": "Melee Weapon | A small sized metal sword that can be wielded with one hand.\n\nEnchanted\nEnhancement Bonus: +1\nTo Hit Bonus: +1\nDamage: 1d6+1\nDamage Type: Slashing\nCritical Range: 19-20/x2\nWeapon Proficiency: Martial, Shortsword",
   "icon": "img/items/inv/4701.webp"
  },
- "5004": {
-  "name": "Quiver of Arrows",
-  "info": "",
-  "icon": "img/items/inv/5004.webp"
- },
  "5005": {
   "name": "Quarrel of Bolts",
   "info": "",
   "icon": "img/items/inv/5005.webp"
- },
- "5008": {
-  "name": "Quiver of Silver Arrows",
-  "info": "",
-  "icon": "img/items/inv/5008.webp"
  },
  "6017": {
   "name": "Gnome Ring",
@@ -145,11 +80,6 @@ window.ITEMS = {
   "info": "A cumbersome set of boots made of heavy metal plates.",
   "icon": "img/items/inv/6040.webp"
  },
- "6044": {
-  "name": "Grey Leather Armor",
-  "info": "The breastplate and shoulder protectors of this armor are made of leather that has been stiffened by boiling in oil. The rest of the armor is made of softer and more flexible leather. This set has been dyed tan.\nArmor Proficiency: Light\nMovement Speed: 30/20",
-  "icon": "img/items/inv/6044.webp"
- },
  "6045": {
   "name": "Black Leather Boots",
   "info": "A set of light boots made out of durable leather.",
@@ -164,11 +94,6 @@ window.ITEMS = {
   "name": "Prince Thrommel's Plate Armor",
   "info": "A set of platemail made specifically for Prince Thrommel. This armor consists of shaped and fitted metal plates riveted and interlocked to cover the entire body. Buckles and straps distribute the weight over the body, so full plate hampers movement less than splint mail even though splint is lighter.\n\nArmor Proficiency: Heavy\nMovement Speed: 20/15",
   "icon": "img/items/inv/6048.webp"
- },
- "6051": {
-  "name": "Steel Shield +2",
-  "info": "A common form of shield that is strapped around your wrist and supported with a hand. Restricts use of the arm for anything but using the shield. This shield is magical.\n\nEnhancement Bonus: +2\nArmor Proficiency: Shield",
-  "icon": "img/items/inv/6051.webp"
  },
  "6057": {
   "name": "Boots of Elvenkind",
@@ -379,18 +304,18 @@ window.ITEMS = {
 
 window.PARTY_DATA["fragarach-scather"].saveEquipment = {
  "alexia": {
-  "xp": 10962,
+  "xp": 18278,
   "slots": {
-   "armor": [
-    6215,
-    1
-   ],
    "shield": [
-    6051,
+    6079,
     1
    ],
    "gloves": [
     6199,
+    1
+   ],
+   "armor": [
+    6215,
     1
    ],
    "robes": [
@@ -425,7 +350,7 @@ window.PARTY_DATA["fragarach-scather"].saveEquipment = {
    ],
    [
     8007,
-    2
+    3
    ],
    [
     8006,
@@ -458,101 +383,14 @@ window.PARTY_DATA["fragarach-scather"].saveEquipment = {
    [
     9089,
     1
-   ],
-   [
-    4113,
-    1
-   ],
-   [
-    4118,
-    1
-   ],
-   [
-    5008,
-    40
-   ],
-   [
-    4116,
-    1
-   ],
-   [
-    4121,
-    1
-   ]
-  ]
- },
- "marendel": {
-  "xp": 15316,
-  "slots": {
-   "weapon": [
-    4096,
-    1
-   ],
-   "ammo": [
-    5005,
-    125
-   ],
-   "helm": [
-    6038,
-    1
-   ],
-   "bracers": [
-    6119,
-    1
-   ],
-   "ring1": [
-    6017,
-    1
-   ],
-   "ring2": [
-    6082,
-    1
-   ],
-   "robes": [
-    6112,
-    1
-   ],
-   "gloves": [
-    6046,
-    1
-   ],
-   "boots": [
-    6045,
-    1
-   ],
-   "armor": [
-    6143,
-    1
-   ]
-  },
-  "pack": [
-   [
-    12848,
-    1
-   ],
-   [
-    8007,
-    1
-   ],
-   [
-    8014,
-    2
-   ],
-   [
-    9280,
-    1
    ]
   ]
  },
  "yuu": {
-  "xp": 16208,
+  "xp": 22809,
   "slots": {
-   "ring1": [
-    6088,
-    1
-   ],
-   "helm": [
-    6031,
+   "cloak": [
+    6058,
     1
    ],
    "ring2": [
@@ -575,8 +413,12 @@ window.PARTY_DATA["fragarach-scather"].saveEquipment = {
     12013,
     1
    ],
-   "cloak": [
-    6058,
+   "ring1": [
+    6088,
+    1
+   ],
+   "helm": [
+    6031,
     1
    ],
    "weapon": [
@@ -585,13 +427,13 @@ window.PARTY_DATA["fragarach-scather"].saveEquipment = {
    ],
    "ammo": [
     5005,
-    294
+    725
    ]
   },
   "pack": [
    [
     8014,
-    3
+    4
    ],
    [
     8007,
@@ -608,145 +450,18 @@ window.PARTY_DATA["fragarach-scather"].saveEquipment = {
    [
     6238,
     1
-   ],
-   [
-    4206,
-    1
-   ],
-   [
-    4185,
-    1
-   ],
-   [
-    4186,
-    1
-   ]
-  ]
- },
- "ignis": {
-  "xp": 9482,
-  "slots": {
-   "ring1": [
-    6088,
-    1
-   ],
-   "boots": [
-    6098,
-    1
-   ],
-   "weapon": [
-    4017,
-    1
-   ],
-   "shield": [
-    6079,
-    1
-   ],
-   "robes": [
-    6111,
-    1
-   ],
-   "tools": [
-    12012,
-    1
-   ],
-   "helm": [
-    6636,
-    1
-   ],
-   "necklace": [
-    6092,
-    1
-   ],
-   "ring2": [
-    6082,
-    1
-   ],
-   "armor": [
-    6048,
-    1
-   ],
-   "gloves": [
-    6021,
-    1
-   ]
-  },
-  "pack": [
-   [
-    12105,
-    1
-   ],
-   [
-    11299,
-    1
-   ],
-   [
-    8014,
-    5
-   ],
-   [
-    8007,
-    3
-   ],
-   [
-    4010,
-    1
-   ],
-   [
-    4087,
-    1
-   ],
-   [
-    4097,
-    1
-   ],
-   [
-    5004,
-    20
-   ],
-   [
-    5008,
-    40
-   ],
-   [
-    6044,
-    1
-   ],
-   [
-    6044,
-    1
-   ],
-   [
-    6044,
-    1
-   ],
-   [
-    6044,
-    1
-   ],
-   [
-    6044,
-    1
    ]
   ]
  },
  "wunther": {
-  "xp": 13150,
+  "xp": 20221,
   "slots": {
+   "robes": [
+    6110,
+    1
+   ],
    "ring1": [
     6099,
-    1
-   ],
-   "shield": [
-    6073,
-    1
-   ],
-   "ring2": [
-    6082,
-    1
-   ],
-   "gloves": [
-    6199,
     1
    ],
    "weapon": [
@@ -757,8 +472,16 @@ window.PARTY_DATA["fragarach-scather"].saveEquipment = {
     6413,
     1
    ],
-   "robes": [
-    6110,
+   "gloves": [
+    6199,
+    1
+   ],
+   "shield": [
+    6073,
+    1
+   ],
+   "ring2": [
+    6082,
     1
    ],
    "helm": [
@@ -773,7 +496,7 @@ window.PARTY_DATA["fragarach-scather"].saveEquipment = {
   "pack": [
    [
     8014,
-    3
+    5
    ],
    [
     8007,
@@ -782,30 +505,136 @@ window.PARTY_DATA["fragarach-scather"].saveEquipment = {
    [
     12677,
     1
+   ]
+  ]
+ },
+ "marendel": {
+  "xp": 22055,
+  "slots": {
+   "armor": [
+    6143,
+    1
    ],
+   "bracers": [
+    6119,
+    1
+   ],
+   "ammo": [
+    5005,
+    150
+   ],
+   "ring1": [
+    6017,
+    1
+   ],
+   "ring2": [
+    6082,
+    1
+   ],
+   "robes": [
+    6112,
+    1
+   ],
+   "helm": [
+    6038,
+    1
+   ],
+   "gloves": [
+    6046,
+    1
+   ],
+   "boots": [
+    6045,
+    1
+   ],
+   "weapon": [
+    4096,
+    1
+   ]
+  },
+  "pack": [
    [
-    4077,
+    12848,
     1
    ],
    [
-    4113,
+    8007,
     1
    ],
    [
-    4118,
+    8014,
+    2
+   ],
+   [
+    9280,
+    1
+   ]
+  ]
+ },
+ "ignis": {
+  "xp": 16942,
+  "slots": {
+   "ring1": [
+    6088,
+    1
+   ],
+   "robes": [
+    6111,
+    1
+   ],
+   "shield": [
+    6079,
+    1
+   ],
+   "helm": [
+    6636,
+    1
+   ],
+   "necklace": [
+    6092,
+    1
+   ],
+   "weapon": [
+    4017,
+    1
+   ],
+   "ring2": [
+    6082,
+    1
+   ],
+   "armor": [
+    6048,
+    1
+   ],
+   "boots": [
+    6098,
+    1
+   ],
+   "gloves": [
+    6021,
+    1
+   ],
+   "tools": [
+    12012,
+    1
+   ]
+  },
+  "pack": [
+   [
+    12105,
     1
    ],
    [
-    5008,
-    40
-   ],
-   [
-    4116,
+    11299,
     1
    ],
    [
-    4121,
-    1
+    8014,
+    10
+   ],
+   [
+    8007,
+    3
    ]
   ]
  }

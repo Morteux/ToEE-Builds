@@ -317,7 +317,7 @@
     }).join("");
 
     const spells = c.spells ? `<section class="parchment">
-        <h3>Spell priorities by character level</h3>
+        <h3>Spells: what to learn or prepare at each level</h3>
         <table class="ledger spells"><tbody>${c.spells.map((sp) => `
           <tr class="${sp.level <= lvl ? "reached" : "future"}"><td class="lv">${sp.level}</td><td>${esc(sp.list)}</td></tr>`).join("")}
         </tbody></table></section>` : "";
