@@ -35,7 +35,8 @@
       if (!p) return `<span class="al-btn disabled" ${style} data-al="${esc(al)}">${esc(al)}</span>`;
       return `<a class="al-btn ${p.id === current.id ? "active" : ""}" ${style} href="#/${p.id}" data-party="${esc(p.id)}">${esc(al)}</a>`;
     }).join("");
-    return `<section class="align-window" aria-label="Choose a party by alignment">
+    return `<p class="home-link"><a href="#/">← All parties</a></p>
+      <section class="align-window" aria-label="Choose a party by alignment">
         <h2 class="al-title">Party Alignment</h2>
         ${buttons}
         <div class="al-desc" aria-live="polite">${alignDesc(current)}</div>
@@ -429,11 +430,49 @@
   }
 
   let last = {};
+  /* ---------- Home: one card per alignment (3x3, same order as the game's window) ---------- */
+  function homeHtml() {
+    const byAlign = {};
+    window.PARTIES.forEach((p) => { byAlign[p.partyAlignment] = byAlign[p.partyAlignment] || p; });
+    const cards = ALIGNMENTS.map((al) => {
+      const p = byAlign[al];
+      if (!p) return `<div class="pcard empty"><h3>${esc(al)}</h3><p class="muted">No party planned for this alignment yet.</p></div>`;
+      const lvls = p.characters.filter((c) => c.current).map((c) => c.current.level);
+      const quests = p.quests || [];
+      const steps = quests.reduce((n, q) => n + q.steps.length, 0);
+      const done = quests.reduce((n, q) => n + loadDone(p, q).length, 0);
+      const pct = steps ? Math.round((done / steps) * 100) : 0;
+      const levelTxt = lvls.length ? `Levels ${Math.min(...lvls)}–${Math.max(...lvls)} of ${p.levelCap}` : `Not started · plan to level ${p.levelCap}`;
+      return `<a class="pcard" href="#/${p.id}/route">
+          <h3>${esc(al)}</h3>
+          <b class="pc-name">${esc(p.name)}</b>
+          <div class="pc-faces">${p.characters.map((c) => c.portrait
+            ? `<img src="${esc(c.portrait.replace(".webp", "-small.webp"))}" alt="${esc(c.name)}" title="${esc(c.name)} · ${esc(R.RACES[c.race].name)} ${esc(R.CLASSES[c.class].name)}">`
+            : `<span class="glyph sm">${CLASS_GLYPH[c.class] || "●"}</span>`).join("")}</div>
+          <ul class="pc-roster">${p.characters.map((c) => `<li>${esc(c.name)}${c.leader ? " ♛" : ""} <small>${esc(R.CLASSES[c.class].name)}${c.current ? " " + c.current.level : ""}</small></li>`).join("")}</ul>
+          <p class="pc-tag">${esc(p.tagline || p.summary)}</p>
+          <div class="pc-foot"><small>${esc(levelTxt)}</small>
+            ${steps ? `<div class="xpbar" title="${done} / ${steps} route steps"><span style="width:${pct}%"></span></div><small>Route ${pct}%</small>` : `<small>No route yet</small>`}
+          </div>
+        </a>`;
+    }).join("");
+    return `<section class="home-head"><img class="home-logo" src="img/ui/title.webp" alt="The Temple of Elemental Evil" width="401" height="173">
+        <p>Party builds and campaign plans · pick a party by alignment</p></section>
+      <section class="pgrid">${cards}</section>`;
+  }
+
   function render() {
     const parties = window.PARTIES;
     if (!parties.length) { app.innerHTML = `<div class="parchment">No parties registered.</div>`; return; }
     const { partyId, tab, charId, lvl, part } = parseRoute();
-    const party = parties.find((p) => p.id === partyId) || parties[0];
+    const party = parties.find((p) => p.id === partyId);
+    document.body.classList.toggle("home", !party);
+    if (!party) {
+      app.innerHTML = homeHtml();
+      if (last.page !== "home") window.scrollTo(0, 0);
+      last = { page: "home" };
+      return;
+    }
     const c = tab === "party" ? party.characters.find((x) => x.id === charId) || null : null;
     app.innerHTML = alignmentWindow(party, tab) + (tab === "party" ? partyTabHtml(party, c, lvl) : routeHtml(party, part));
     bind(party, c);
