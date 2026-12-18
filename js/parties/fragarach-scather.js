@@ -174,7 +174,7 @@ window.PARTY_DATA["fragarach-scather"] = {
       alignment: "Chaotic Good",
       deity: "Kord",
       role: "Main tank & damage — Fragarach",
-      weapon: "Fragarach (bastard sword). Two-handed gives the most out of Power Attack; the save has it one-handed with a tower shield (the tower shield costs -2 to attack).",
+      weapon: "Fragarach (bastard sword), one-handed with a tower shield. Fragarach always hits, so attack penalties don't matter: the tower shield's -2 is free AC, and Power Attack can go to the maximum every swing.",
       armor: "Prince Thrommel's Plate Armor (from the Thrommel reward). Shield only if you go one-handed.",
       base: { str: 18, dex: 16, con: 16, int: 12, wis: 12, cha: 14 },
       levels: [
@@ -192,7 +192,7 @@ window.PARTY_DATA["fragarach-scather"] = {
       skills: "4 points/level. Max Intimidate. Put the rest in Diplomacy/Sense Motive (cross-class) — he is the party face.",
       tips: [
         "Fighter bonus feats at 1, 2, 4, 6, 8, 10; general feats at 1 (human), 3, 6, 9.",
-        "Power Attack two-handed gives +2 damage per -1 attack: use it against low-AC brutes.",
+        "Fragarach always hits: set Power Attack to the maximum on every attack. Wielded two-handed it would give double the Power Attack damage, at the cost of the tower shield's AC.",
       ],
     },
     {
@@ -202,7 +202,7 @@ window.PARTY_DATA["fragarach-scather"] = {
       current: {
         level: 6, xp: 18278,
         skills: "Concentration 9, Diplomacy 9, Heal 9, Spellcraft 9",
-        note: "Took Weapon Focus (Bastard Sword) at level 6 as planned. Swapped the Steel Shield +2 for a masterwork tower shield (-2 to attack).",
+        note: "Took Weapon Focus (Bastard Sword) at level 6 as planned. Swapped the Steel Shield +2 for a masterwork tower shield: Scather always hits, so its -2 to attack costs nothing.",
       },
       name: "Alexia",
       race: "human",
@@ -211,7 +211,7 @@ window.PARTY_DATA["fragarach-scather"] = {
       deity: "Kord",
       role: "Battle cleric & healer — Scather",
       weapon: "Scather (bastard sword), one-handed with a shield.",
-      armor: "Purple Elven Chain + masterwork tower shield in the save (the tower shield costs -2 to attack; a steel shield is better). Upgrade to full plate when you find one.",
+      armor: "Purple Elven Chain + masterwork tower shield. Scather always hits, so the tower shield's -2 to attack is free AC. Upgrade to full plate when you find one.",
       domains: "Good + Luck (Luck: once per day reroll)",
       base: { str: 16, dex: 14, con: 14, int: 13, wis: 18, cha: 12 },
       levels: [
@@ -241,6 +241,7 @@ window.PARTY_DATA["fragarach-scather"] = {
       ],
       skills: "2 + Int points/level. Max Concentration and Heal; Spellcraft and Diplomacy with the rest.",
       tips: [
+        "Scather always hits: set Power Attack to the maximum on every attack. Feats that only add to attack rolls (Weapon Focus) do nothing for her or Ignis; prefer damage and defense.",
         "Convert spare slots into Cure spells spontaneously.",
         "Divine Power + Righteous Might turn her into a second fighter at 9+.",
       ],
@@ -396,9 +397,9 @@ window.PARTY_DATA["fragarach-scather"] = {
 window.PARTY_DATA["fragarach-scather"].bestInSlot = {
   sources: "Item locations from the Sorcerer's Place item lists; not every drop re-checked on the Steam build.",
   ignis: [
-    { slot: "weapon", name: "Fragarach", have: 4017, where: "Already his. Wield it two-handed for the most out of Power Attack." },
+    { slot: "weapon", name: "Fragarach", have: 4017, where: "Already his. It always hits: max Power Attack on every swing." },
     { slot: "armor", name: "Hedrack's Full Plate +3", where: "Hedrack, Greater Temple (Temple Dungeon Level 4). Keep Prince Thrommel's Plate until then." },
-    { slot: "shield", name: "None (two-handed)", where: "Drop the tower shield: it costs -2 to attack and blocks two-handed Fragarach." },
+    { slot: "shield", name: "Masterwork Tower Shield", have: 6079, where: "Already carried. Its -2 to attack is irrelevant with Fragarach. Upgrade to an enchanted tower shield if Marendel crafts one." },
     { slot: "cloak", name: "Cloak of Resistance +2", where: "The Commander, Temple Dungeon Level 2 (area #9)." },
     { slot: "necklace", name: "Amulet of Proof against Detection and Location", have: 6092, where: "Already worn." },
     { slot: "ring1", name: "Ring of Protection +2", where: "Senshock, Temple Dungeon Level 4 (area #11)." },
@@ -409,7 +410,7 @@ window.PARTY_DATA["fragarach-scather"].bestInSlot = {
   alexia: [
     { slot: "weapon", name: "Scather", have: 4016, where: "Already hers." },
     { slot: "armor", name: "Blue Elven Chain", where: "Smigmal Redhand, Temple Dungeon Level 3." },
-    { slot: "shield", name: "Steel Shield +2", where: "She dropped it for a masterwork tower shield (-2 to attack). Get a +2 steel shield back, or have Marendel enchant one (Craft Magic Arms and Armor)." },
+    { slot: "shield", name: "Masterwork Tower Shield", have: 6079, where: "Already carried. Scather always hits, so the -2 to attack costs nothing. Have Marendel enchant it (Craft Magic Arms and Armor)." },
     { slot: "necklace", name: "Scarab of Proof Against Poison", where: "Skole, in Nulb (Waterside Hostel)." },
     { slot: "cloak", name: "Cloak of Resistance +1", where: "Skole (Nulb) or Kelno (Air Temple)." },
     { slot: "ring1", name: "Ring of Protection +2", where: "Orc Lieutenant (Temple Dungeon Level 2, #9) or Senshock (Level 4, #11)." },
