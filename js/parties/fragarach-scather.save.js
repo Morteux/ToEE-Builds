@@ -1,4 +1,4 @@
-/* Generated from the latest savegame (slot 133). Item names, descriptions and icons come from the game's own data files. */
+/* Generated from the latest savegame (slot 207). Item names, descriptions and icons come from the game's own data files. */
 window.ITEMS = {
  "4016": {
   "name": "Scather",
@@ -10,20 +10,20 @@ window.ITEMS = {
   "info": "Melee Weapon | A medium sized metal sword that can be wielded with one or two hands, depending on proficiency.  Fragarach is a magic bastard sword that is both Anarchic and Holy.  If the wielder is non-evil, it never misses and adds +4 to damage, which doubles to +8 if the target is evil and the wielder is CN, CG, or NG.  For CG wielders, it provides free unlimited Attacks of Opportunity against any opponent making a melee attack against the wielder, and CN wielders get one such free AoO per round.\n\nEnchanted\nEnhancement Bonus: +4\nTo Hit Bonus: +4\nDamage: 1d10+4\nDamage Type: Slashing\nCritical Range: 19-20/x2\nWeapon Proficiency: Martial/Exotic, Bastard Sword",
   "icon": "img/items/inv/4017.webp"
  },
- "4057": {
-  "name": "Dagger +2",
-  "info": "Melee/Thrown Weapon | A tiny sized metal knife that can be wielded with one hand and thrown.  Your Strength modifier applies to damage rolls when you use thrown weapons.\n\nEnchanted\nEnhancement Bonus: +2\nTo Hit Bonus: +2\nDamage: 1d4+2\nDamage Type: Piercing and Slashing\nCritical Range: 19-20/x2\nWeapon Proficiency: Simple, Dagger",
-  "icon": "img/items/inv/4057.webp"
+ "4079": {
+  "name": "Warhammer +2",
+  "info": "Melee Weapon | A medium sized metal hammer that can be wielded with one or two hands.\n\n\nEnchanted\nEnhancement Bonus: +2\nTo Hit Bonus: +2\nDamage: 1d8+2\nDamage Type: Bludgeoning\nCritical Range: 20/x3\nWeapon Proficiency: Martial, Warhammer",
+  "icon": "img/items/inv/4079.webp"
  },
- "4096": {
-  "name": "Light Crossbow",
-  "info": "Missile Weapon, fires bolts | A medium sized wooden bow that can be wielded with two hands.\n\nTo Hit Bonus: 0\nDamage: 1d8\nDamage Type: Piercing\nCritical Range: 19-20/x2\nRange Increment: 80 feet\nWeapon Proficiency: Simple, Light Crossbow",
-  "icon": "img/items/inv/4096.webp"
+ "4130": {
+  "name": "Wonnilon's Repeating Light Crossbow +1",
+  "info": "Missile Weapon, fires bolts | A medium sized wooden bow that can be wielded with two hands.  This repeating light crossbow does not need to be reloaded.  This crossbow came from Wonnilon in the Earth Temple.\n\nEnchanted\nEnhancement Bonus: +1\nTo Hit Bonus: +1\nDamage: 1d8+1\nDamage Type: Piercing\nCritical Range: 19-20/x2\nRange Increment: 80 feet\nWeapon Proficiency: Exotic, Self-repeating Crossbow.",
+  "icon": "img/items/inv/4130.webp"
  },
- "4175": {
-  "name": "Masterwork Warhammer",
-  "info": "Melee Weapon | A medium sized metal hammer that can be wielded with one or two hands.\n\nMasterwork\nTo Hit Bonus: +1\nDamage: 1d8\nDamage Type: Bludgeoning\nCritical Range: 20/x3\nWeapon Proficiency: Martial, Warhammer",
-  "icon": "img/items/inv/4175.webp"
+ "4138": {
+  "name": "Staff of Life",
+  "info": "Melee Weapon | A large sized wooden staff that can be wielded with two hands.  This charged staff allows the wielder to cast Heal and Raise Dead.\n\nMasterwork\nTo Hit Bonus: +1\nDamage: 1d6\nDamage Type: Bludgeoning\nCritical Range: 20/x2\nWeapon Proficiency: Simple, Quarterstaff",
+  "icon": "img/items/inv/4138.webp"
  },
  "4177": {
   "name": "Masterwork Light Crossbow",
@@ -35,30 +35,10 @@ window.ITEMS = {
   "info": "Melee Weapon | A medium sized metal hammer that can be wielded with one or two hands.\n\nEnchanted\nEnhancement Bonus: +1\nTo Hit Bonus: +1\nDamage: 1d12+1\nDamage Type: Bludgeoning\nAdditional Damage: 2d6 Holy damage to evil-aligned creatures, 2d6 Axiomatic damage to chaotic-aligned creatures\nCritical Range: 20/x3\nSpecial: Defending (allows the user to add the Enhancement Bonus to his Armor Class instead of attack rolls)\nWeapon Proficiency: Martial, Warhammer",
   "icon": "img/items/inv/4217.webp"
  },
- "4701": {
-  "name": "Wakizashi +1",
-  "info": "Melee Weapon | A small sized metal sword that can be wielded with one hand.\n\nEnchanted\nEnhancement Bonus: +1\nTo Hit Bonus: +1\nDamage: 1d6+1\nDamage Type: Slashing\nCritical Range: 19-20/x2\nWeapon Proficiency: Martial, Shortsword",
-  "icon": "img/items/inv/4701.webp"
- },
  "5005": {
   "name": "Quarrel of Bolts",
   "info": "",
   "icon": "img/items/inv/5005.webp"
- },
- "6017": {
-  "name": "Gnome Ring",
-  "info": "A small silver ring that was a gift from a gnome you rescued from the Moathouse. Signifies you as a friend of all gnomes.",
-  "icon": "img/items/inv/6017.webp"
- },
- "6020": {
-  "name": "Chainmail Boots",
-  "info": "A set of boots made of interlocking metal rings.",
-  "icon": "img/items/inv/6020.webp"
- },
- "6021": {
-  "name": "Chainmail Gloves",
-  "info": "A cumbersome pair of mittens made of interlocking metal rings.",
-  "icon": "img/items/inv/6021.webp"
  },
  "6031": {
   "name": "Eyeglasses",
@@ -120,6 +100,21 @@ window.ITEMS = {
   "info": "This ring offers continual magical protection in the form of a deflection bonus to AC. Its effects do not stack with similarly enchanted items.\n\nEnhancement Bonus: +1",
   "icon": "img/items/inv/6082.webp"
  },
+ "6083": {
+  "name": "Ring of Protection +2",
+  "info": "This ring offers continual magical protection in the form of a deflection bonus to AC. Its effects do not stack with similarly enchanted items.\nEnhancement Bonus: +2",
+  "icon": "img/items/inv/6083.webp"
+ },
+ "6085": {
+  "name": "Cloak of Resistance +1, Light Blue",
+  "info": "These light blue garments offer magic protection in the form of a resistance bonus on all saving throws (Fortitude, Reflex, and Will).\nEnhancement Bonus: +1",
+  "icon": "img/items/inv/6085.webp"
+ },
+ "6086": {
+  "name": "Cloak of Resistance +2, Light Blue",
+  "info": "These light blue garments offer magic protection in the form of a resistance bonus on all saving throws (Fortitude, Reflex, and Will).\nEnhancement Bonus: +2",
+  "icon": "img/items/inv/6086.webp"
+ },
  "6088": {
   "name": "Ring of Invisibility",
   "info": "By activating this simple silver ring, the wearer can benefit from invisibility, as per the spell.",
@@ -139,6 +134,16 @@ window.ITEMS = {
   "name": "Lareth's Ring of Freedom of Movement",
   "info": "Made specifically for Lareth, this ring allows the wearer to act as if continually under the effect of a Freedom of Movement spell.",
   "icon": "img/items/inv/6099.webp"
+ },
+ "6104": {
+  "name": "Full Plate +1",
+  "info": "This armor consists of shaped and fitted metal plates riveted and interlocked to cover the entire body. Buckles and straps distribute the weight over the body, so full plate hampers movement less than splint mail even though splint is lighter. This armor is magical.\nEnhancement Bonus: +1\nArmor Proficiency: Heavy\nMovement Speed: 20/15",
+  "icon": "img/items/inv/6104.webp"
+ },
+ "6105": {
+  "name": "Ring of Freedom of Movement",
+  "info": "This ring allows the wearer to act as if continually under the effect of a Freedom of Movement spell.",
+  "icon": "img/items/inv/6105.webp"
  },
  "6109": {
   "name": "Air Temple Ivory Robes",
@@ -160,10 +165,20 @@ window.ITEMS = {
   "info": "These flowing green robes identify you as a member of the Water Temple.",
   "icon": "img/items/inv/6112.webp"
  },
+ "6113": {
+  "name": "Greater Temple Black Robes",
+  "info": "Darker than pitch, these ominous robes identify you as a member of the Greater Temple.",
+  "icon": "img/items/inv/6113.webp"
+ },
  "6119": {
   "name": "Bracers of Armor +3",
   "info": "These items appear to be wrist or arm guards. They surround the wearer with an invisible but tangible field of force, granting him an armor bonus, just as though he were wearing armor. Its effects do not stack with armor.\nEnhancement Bonus: +3",
   "icon": "img/items/inv/6119.webp"
+ },
+ "6125": {
+  "name": "Blue Elven Chain",
+  "info": "This extremely light chainmail is made of very fine mithral links. Blue is the strongest form of this armor. This armor is magical.\nEnhancement Bonus: +3\nArmor Proficiency: Light\nMovement Speed: 30/20",
+  "icon": "img/items/inv/6125.webp"
  },
  "6143": {
   "name": "Black Farmer Garb",
@@ -180,30 +195,20 @@ window.ITEMS = {
   "info": "These thin leather gloves are very flexible and allow for delicate manipulation. They add to the wearer's Dexterity score in the form of an enhancement bonus.\n\nEnhancement Bonus: +4",
   "icon": "img/items/inv/6200.webp"
  },
- "6215": {
-  "name": "Purple Elven Chain",
-  "info": "This extremely light chainmail is made of very fine mithral links. Purple is neither the weakest nor strongest form of this armor.  This armor is magical.\n\nEnhancement Bonus: +2\nArmor Proficiency: Light\nMovement Speed: 30/20",
-  "icon": "img/items/inv/6215.webp"
+ "6209": {
+  "name": "Bone Helm",
+  "info": "A sturdy helmet crafted from the skull of a large beast.",
+  "icon": "img/items/inv/6209.webp"
  },
- "6217": {
-  "name": "Druidic Helm",
-  "info": "A helmet covering the top part of the head, made out of a deer's antlers.",
-  "icon": "img/items/inv/6217.webp"
+ "6244": {
+  "name": "Belt of Giant Strength +6",
+  "info": "This wide belt is made of thick leather and studded with iron. The belt adds to the wearer's Strength score in the form of an enhancement bonus.\nEnhancement Bonus: +6",
+  "icon": "img/items/inv/6244.webp"
  },
- "6238": {
-  "name": "Jaunty Hat",
-  "info": "\"A man walks down the street in that hat, people know he's not afraid of anything.\"",
-  "icon": "img/items/inv/6238.webp"
- },
- "6315": {
-  "name": "Mithral Shirt",
-  "info": "This extremely light chain shirt is made of very fine mithral links.\n\nArmor Proficiency: Light\nMovement Speed: 30/20",
-  "icon": "img/items/inv/6315.webp"
- },
- "6413": {
-  "name": "Moon-Ivy Armor",
-  "info": "Moon-ivy armor is a close-fitting bodysuit that grows every night and dies at the end of every day. You put on a wreath-like choker before going to sleep. Overnight, a tight but flexible bodysuit of ivy grows over your body. When you awaken, you are wearing a tough, fibrous, light armor.\n\nArmor Proficiency: Light\nMovement Speed: 30/20",
-  "icon": "img/items/inv/6413.webp"
+ "6316": {
+  "name": "Dragonhide Plate",
+  "info": "This suit of full plate is made of dragonhide, rather than metal, so druids can wear it. It is otherwise identical to masterwork full plate.\nArmor Proficiency: Heavy\nMovement Speed: 20/15",
+  "icon": "img/items/inv/6316.webp"
  },
  "6636": {
   "name": "Gold Plumed Helm",
@@ -225,65 +230,40 @@ window.ITEMS = {
   "info": "",
   "icon": "img/items/inv/8014.webp"
  },
- "9089": {
-  "name": "Scroll of Cure Critical Wounds",
-  "info": "",
-  "icon": "img/items/inv/9089.webp"
- },
- "9090": {
-  "name": "Scroll of Cure Light Wounds",
-  "info": "",
-  "icon": "img/items/inv/9090.webp"
- },
- "9091": {
-  "name": "Scroll of Cure Minor Wounds",
-  "info": "",
-  "icon": "img/items/inv/9091.webp"
- },
- "9092": {
-  "name": "Scroll of Cure Moderate Wounds",
-  "info": "",
-  "icon": "img/items/inv/9092.webp"
- },
- "9093": {
-  "name": "Scroll of Cure Serious Wounds",
-  "info": "",
-  "icon": "img/items/inv/9093.webp"
- },
- "9280": {
-  "name": "Scroll of Mage Armor",
-  "info": "",
-  "icon": "img/items/inv/9280.webp"
- },
- "9379": {
-  "name": "Scroll of Raise Dead",
-  "info": "",
-  "icon": "img/items/inv/9379.webp"
- },
- "9548": {
-  "name": "Scroll of Heal",
-  "info": "",
-  "icon": "img/items/inv/9548.webp"
- },
  "11299": {
   "name": "Temple Map",
   "info": "",
   "icon": "img/items/inv/11299.webp"
- },
- "12012": {
-  "name": "Thieves' Tools",
-  "info": "",
-  "icon": "img/items/inv/12012.webp"
  },
  "12013": {
   "name": "Masterwork Thieves' Tools",
   "info": "",
   "icon": "img/items/inv/12013.webp"
  },
+ "12018": {
+  "name": "Orb of Golden Death",
+  "info": "The Orb of Golden Death is a powerful artifact created by the demoness Zuggtmoy and her consort, Iuz the Terrible. The wielder can cast the spells Discern Lies and Poison, as well as operate the elevating throne in the ground-level Temple. Additional powers can be obtained by adding elemental power gems to the orb.",
+  "icon": "img/items/inv/12018.webp"
+ },
  "12105": {
   "name": "Extraplanar Chest Miniature",
   "info": "This miniature of an exquisitely crafted chest allows the owner to summon a chest from the Ethereal Plane, and to send it back once done with it.",
   "icon": "img/items/inv/12105.webp"
+ },
+ "12228": {
+  "name": "Wand of Hold Person",
+  "info": "",
+  "icon": "img/items/inv/12228.webp"
+ },
+ "12238": {
+  "name": "Wand of Identify",
+  "info": "",
+  "icon": "img/items/inv/12238.webp"
+ },
+ "12560": {
+  "name": "Wand of Chain Lightning",
+  "info": "",
+  "icon": "img/items/inv/12560.webp"
  },
  "12677": {
   "name": "Spyglass",
@@ -303,23 +283,98 @@ window.ITEMS = {
 };
 
 window.PARTY_DATA["fragarach-scather"].saveEquipment = {
- "alexia": {
-  "xp": 18278,
+ "wunther": {
+  "xp": 45602,
   "slots": {
+   "gloves": [
+    6199,
+    1
+   ],
+   "ring2": [
+    6082,
+    1
+   ],
+   "ring1": [
+    6099,
+    1
+   ],
+   "armor": [
+    6316,
+    1
+   ],
+   "robes": [
+    6110,
+    1
+   ],
+   "helm": [
+    6209,
+    1
+   ],
+   "weapon": [
+    4079,
+    1
+   ],
+   "boots": [
+    6040,
+    1
+   ],
+   "shield": [
+    6073,
+    1
+   ]
+  },
+  "pack": [
+   [
+    12677,
+    1
+   ],
+   [
+    8014,
+    12
+   ],
+   [
+    8007,
+    4
+   ],
+   [
+    8006,
+    1
+   ]
+  ]
+ },
+ "alexia": {
+  "xp": 44997,
+  "slots": {
+   "boots": [
+    6040,
+    1
+   ],
+   "ring2": [
+    6083,
+    1
+   ],
+   "robes": [
+    6109,
+    1
+   ],
+   "armor": [
+    6104,
+    1
+   ],
+   "cloak": [
+    6058,
+    1
+   ],
+   "ring1": [
+    6088,
+    1
+   ],
    "shield": [
     6079,
     1
    ],
    "gloves": [
     6199,
-    1
-   ],
-   "armor": [
-    6215,
-    1
-   ],
-   "robes": [
-    6109,
     1
    ],
    "helm": [
@@ -329,227 +384,73 @@ window.PARTY_DATA["fragarach-scather"].saveEquipment = {
    "weapon": [
     4016,
     1
-   ],
-   "ring2": [
-    6082,
-    1
-   ],
-   "boots": [
-    6040,
-    1
    ]
   },
   "pack": [
-   [
-    8014,
-    7
-   ],
    [
     12846,
     1
    ],
    [
+    8014,
+    15
+   ],
+   [
     8007,
-    3
+    6
    ],
    [
     8006,
-    1
-   ],
-   [
-    9548,
-    1
-   ],
-   [
-    9093,
-    2
-   ],
-   [
-    9092,
-    1
-   ],
-   [
-    9090,
-    1
-   ],
-   [
-    9091,
-    1
-   ],
-   [
-    9379,
-    1
-   ],
-   [
-    9089,
-    1
+    5
    ]
   ]
  },
- "yuu": {
-  "xp": 22809,
+ "marendel": {
+  "xp": 45706,
   "slots": {
-   "cloak": [
-    6058,
-    1
-   ],
-   "ring2": [
-    6082,
-    1
-   ],
-   "boots": [
-    6057,
-    1
-   ],
    "armor": [
-    6315,
-    1
-   ],
-   "gloves": [
-    6200,
-    1
-   ],
-   "tools": [
-    12013,
-    1
-   ],
-   "ring1": [
-    6088,
-    1
-   ],
-   "helm": [
-    6031,
+    6143,
     1
    ],
    "weapon": [
     4177,
     1
    ],
-   "ammo": [
-    5005,
-    725
-   ]
-  },
-  "pack": [
-   [
-    8014,
-    4
-   ],
-   [
-    8007,
-    3
-   ],
-   [
-    4057,
-    1
-   ],
-   [
-    4701,
-    1
-   ],
-   [
-    6238,
-    1
-   ]
-  ]
- },
- "wunther": {
-  "xp": 20221,
-  "slots": {
-   "robes": [
-    6110,
-    1
-   ],
-   "ring1": [
-    6099,
-    1
-   ],
-   "weapon": [
-    4175,
-    1
-   ],
-   "armor": [
-    6413,
-    1
-   ],
    "gloves": [
-    6199,
-    1
-   ],
-   "shield": [
-    6073,
-    1
-   ],
-   "ring2": [
-    6082,
-    1
-   ],
-   "helm": [
-    6217,
-    1
-   ],
-   "boots": [
-    6020,
-    1
-   ]
-  },
-  "pack": [
-   [
-    8014,
-    5
-   ],
-   [
-    8007,
-    2
-   ],
-   [
-    12677,
-    1
-   ]
-  ]
- },
- "marendel": {
-  "xp": 22055,
-  "slots": {
-   "armor": [
-    6143,
-    1
-   ],
-   "bracers": [
-    6119,
-    1
-   ],
-   "ammo": [
-    5005,
-    150
-   ],
-   "ring1": [
-    6017,
-    1
-   ],
-   "ring2": [
-    6082,
+    6046,
     1
    ],
    "robes": [
     6112,
     1
    ],
-   "helm": [
-    6038,
+   "ring2": [
+    6105,
     1
    ],
-   "gloves": [
-    6046,
+   "cloak": [
+    6085,
+    1
+   ],
+   "ring1": [
+    6088,
+    1
+   ],
+   "bracers": [
+    6119,
+    1
+   ],
+   "helm": [
+    6038,
     1
    ],
    "boots": [
     6045,
     1
    ],
-   "weapon": [
-    4096,
-    1
+   "ammo": [
+    5005,
+    279
    ]
   },
   "pack": [
@@ -559,63 +460,142 @@ window.PARTY_DATA["fragarach-scather"].saveEquipment = {
    ],
    [
     8007,
-    1
+    4
    ],
    [
     8014,
-    2
+    7
    ],
    [
-    9280,
+    12018,
+    1
+   ],
+   [
+    12238,
+    1
+   ],
+   [
+    12560,
+    1
+   ],
+   [
+    12228,
+    1
+   ],
+   [
+    4138,
     1
    ]
   ]
  },
- "ignis": {
-  "xp": 16942,
+ "yuu": {
+  "xp": 47050,
   "slots": {
-   "ring1": [
-    6088,
-    1
-   ],
-   "robes": [
-    6111,
-    1
-   ],
-   "shield": [
-    6079,
-    1
-   ],
-   "helm": [
-    6636,
-    1
-   ],
-   "necklace": [
-    6092,
-    1
-   ],
    "weapon": [
-    4017,
+    4130,
+    1
+   ],
+   "gloves": [
+    6200,
     1
    ],
    "ring2": [
     6082,
     1
    ],
+   "helm": [
+    6031,
+    1
+   ],
    "armor": [
-    6048,
+    6125,
+    1
+   ],
+   "robes": [
+    6111,
+    1
+   ],
+   "cloak": [
+    6058,
+    1
+   ],
+   "boots": [
+    6057,
+    1
+   ],
+   "tools": [
+    12013,
+    1
+   ],
+   "ammo": [
+    5005,
+    943
+   ]
+  },
+  "pack": [
+   [
+    8014,
+    10
+   ],
+   [
+    8007,
+    12
+   ],
+   [
+    8006,
+    4
+   ]
+  ]
+ },
+ "ignis": {
+  "xp": 44375,
+  "slots": {
+   "cloak": [
+    6086,
     1
    ],
    "boots": [
     6098,
     1
    ],
-   "gloves": [
-    6021,
+   "robes": [
+    6113,
+    1
+   ],
+   "armor": [
+    6048,
     1
    ],
    "tools": [
-    12012,
+    6244,
+    1
+   ],
+   "shield": [
+    6079,
+    1
+   ],
+   "gloves": [
+    6199,
+    1
+   ],
+   "ring2": [
+    6083,
+    1
+   ],
+   "ring1": [
+    6088,
+    1
+   ],
+   "helm": [
+    6636,
+    1
+   ],
+   "weapon": [
+    4017,
+    1
+   ],
+   "necklace": [
+    6092,
     1
    ]
   },
@@ -630,11 +610,19 @@ window.PARTY_DATA["fragarach-scather"].saveEquipment = {
    ],
    [
     8014,
-    10
+    20
    ],
    [
     8007,
-    3
+    9
+   ],
+   [
+    8006,
+    9
+   ],
+   [
+    8007,
+    1
    ]
   ]
  }

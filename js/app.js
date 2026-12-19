@@ -141,7 +141,7 @@
   const SLOT_LABEL = {
     helm: "Helm", necklace: "Necklace", cloak: "Cloak", robes: "Robes", armor: "Armor", gloves: "Gloves",
     bracers: "Bracers", ring1: "Ring", ring2: "Ring", boots: "Boots", weapon: "Weapon", offhand: "Off-hand",
-    shield: "Shield", ammo: "Ammo", tools: "Tools", instrument: "Instrument",
+    shield: "Shield", ammo: "Ammo", tools: "Belt / tools", instrument: "Instrument",
   };
   const LEFT = ["helm", "necklace", "cloak", "robes", "armor"];
   const RIGHT = ["gloves", "bracers", "ring1", "ring2", "boots"];
