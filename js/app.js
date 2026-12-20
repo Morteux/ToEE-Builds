@@ -458,13 +458,25 @@
     }).join("");
     return `<section class="home-head"><img class="home-logo" src="img/ui/title.webp" alt="The Temple of Elemental Evil" width="401" height="173">
         <p>Party builds and campaign plans · pick a party by alignment</p></section>
-      <section class="pgrid">${cards}</section>`;
+      <section class="pgrid">${cards}</section>
+      <section class="home-extra"><a class="pcard craft-card" href="#/crafting">
+        <h3>Item creation</h3><b class="pc-name">Craftable items</b>
+        <p class="pc-tag">Every potion, scroll, wand, wondrous item, ring, rod, staff and weapon/armor enhancement the game lets you craft, with requirements, effects and costs.</p>
+      </a></section>`;
   }
 
   function render() {
     const parties = window.PARTIES;
     if (!parties.length) { app.innerHTML = `<div class="parchment">No parties registered.</div>`; return; }
     const { partyId, tab, charId, lvl, part } = parseRoute();
+    if (partyId === "crafting" && window.CraftingPage) {
+      document.body.classList.remove("home");
+      app.innerHTML = window.CraftingPage.html(new URLSearchParams(location.hash.split("?")[1] || ""));
+      window.CraftingPage.bind();
+      if (last.page !== "crafting") window.scrollTo(0, 0);
+      last = { page: "crafting" };
+      return;
+    }
     const party = parties.find((p) => p.id === partyId);
     document.body.classList.toggle("home", !party);
     if (!party) {

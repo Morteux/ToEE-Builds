@@ -455,3 +455,38 @@ a.pcard:hover { transform: translateY(-2px); box-shadow: inset 0 0 30px rgba(110
 .home-link a { color: var(--bronze-hi); }
 .pcard.empty { min-height: 130px; }
 body.home::before { display: none; }
+
+/* ---------- Crafting list ---------- */
+.home-extra { margin-top: 14px; display: flex; justify-content: center; }
+.home-extra .craft-card { max-width: 420px; width: 100%; }
+.craft-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 6px; }
+.craft-filters input { font: inherit; padding: 4px 8px; border: 1px solid #8a6b3c; background: rgba(255,255,255,.5); border-radius: 3px; }
+.craft-filters input[type=search] { flex: 1; min-width: 200px; }
+.craft-filters input[type=number] { width: 64px; margin-left: 6px; }
+.craft-filters label { font-family: var(--font-head); font-size: .9rem; }
+.craft-tabs small { opacity: .7; }
+.craft-head, .craft-item > summary { display: grid; grid-template-columns: 40px minmax(0, 1fr) 60px 100px 170px; align-items: center; gap: 8px; }
+.craft-head { font-family: var(--font-head); font-size: .85rem; color: var(--ink-soft); border-bottom: 1px solid #8a6b3c; padding-bottom: 4px; }
+.craft-item { border-bottom: 1px dashed rgba(90, 65, 40, .35); }
+.craft-item > summary { cursor: pointer; list-style: none; padding: 4px 0; }
+.craft-item > summary::-webkit-details-marker { display: none; }
+.craft-item > summary:hover { background: rgba(122, 29, 18, .07); }
+.craft-item[open] > summary { background: rgba(122, 29, 18, .1); }
+.craft-item .item-icon.sm { margin: 0; }
+.ci-name { font-family: var(--font-head); }
+.ci-cl, .ci-price, .ci-cost { font-size: .88rem; }
+.ci-cost { color: var(--ink-soft); }
+.ci-body { padding: 4px 8px 10px 48px; }
+.ci-body p { margin: 6px 0; }
+.ci-spells { margin: 2px 0 6px; padding-left: 20px; }
+.ci-spells li { margin-bottom: 4px; }
+.warn-txt { color: var(--blood); font-size: .88rem; }
+.ledger.maa .nowrap, .nowrap { white-space: nowrap; }
+.ledger.maa .tag { font-size: .75rem; }
+@media (max-width: 700px) {
+  .craft-head { display: none; }
+  .craft-item > summary { grid-template-columns: 36px minmax(0, 1fr) 54px; }
+  .ci-price, .ci-cost { display: none; }
+  .ci-body { padding-left: 8px; }
+}
+.home-extra .craft-card { min-height: 0; }
