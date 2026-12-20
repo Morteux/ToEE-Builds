@@ -490,3 +490,5 @@ body.home::before { display: none; }
   .ci-body { padding-left: 8px; }
 }
 .home-extra .craft-card { min-height: 0; }
+.tag.cap { background: rgba(122, 29, 18, .85); color: #f3e3c0; border-color: #5a140c; font-family: inherit; font-size: .72rem; vertical-align: middle; }
+.craft-filters input[type=checkbox] { accent-color: var(--blood); }

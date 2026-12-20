@@ -18,6 +18,31 @@
   /* Base price per spell level × caster level (spell level 0 counts as ½). Used to read the caster level back from the price. */
   const UNIT = { 1: 50, 2: 25, 3: 750 };
 
+  /* The Steam edition caps characters at level 10: highest spell level each class reaches by then. Domain lists count as cleric. */
+  const LEVEL_CAP = 10;
+  const MAX_SPELL = { Clr: 5, Wiz: 5, Sor: 5, Drd: 5, Brd: 4, Pal: 2, Rgr: 2 };
+  function castableAtCap(ref) {
+    const s = typeof ref === "number" ? window.CRAFTING.spells[ref] : null;
+    if (!s || !s.l.length) return true;
+    return s.l.some((e) => {
+      const m = e.match(/^(.+?)\s+(\d+)$/);
+      if (!m) return true;
+      const max = MAX_SPELL[m[1]] ?? 5;
+      return +m[2] <= max;
+    });
+  }
+  /* Reasons an entry can't be crafted by a level 10 character (empty = craftable). */
+  function capProblems(cl, featCl, needAll, needAny) {
+    const out = [];
+    if (featCl > LEVEL_CAP) out.push(`the feat needs caster level ${featCl}`);
+    if (cl > LEVEL_CAP) out.push(`needs caster level ${cl}`);
+    needAll.filter((r) => !castableAtCap(r)).forEach((r) => out.push(`${spellName(r)} is above the spell levels reachable by level ${LEVEL_CAP}`));
+    if (needAny.length && !needAny.some(castableAtCap)) out.push(`none of ${needAny.map(spellName).join(" / ")} is castable by level ${LEVEL_CAP}`);
+    return out;
+  }
+  const capBadge = (probs) => (probs.length ? ` <span class="tag cap" title="${esc("Not craftable at level " + LEVEL_CAP + ": " + probs.join("; "))}">Above level ${LEVEL_CAP}</span>` : "");
+  const capNote = (probs) => (probs.length ? `<p class="warn-txt">✖ Not craftable with the level ${LEVEL_CAP} cap: ${esc(probs.join("; "))}.</p>` : "");
+
   const gp = (n) => Math.round(n).toLocaleString("en-US") + " gp";
   const spell = (ref) => (typeof ref === "number" ? window.CRAFTING.spells[ref] : null);
   const spellName = (ref) => (spell(ref) ? spell(ref).n : String(ref));
@@ -60,26 +85,30 @@
 
   function itemRow(it) {
     const cl = casterLevel(it);
+    const cat = CATS.find((c) => c.c === it.c);
+    const consumable = it.c === 1 || it.c === 2 || it.c === 3;
+    const probs = capProblems(cl || 0, cat.featCl, [...(it.r.s || []), ...(consumable ? (it.sp || []).map((s) => s[0]) : [])], it.r.o || []);
     const castSpells = (it.sp || []).map((s) => s[0]);
     const reqSpells = [...(it.r.s || []), ...(it.r.o || [])].filter((s) => !castSpells.includes(s));
     const broken = (it.sp || []).some((s) => spell(s[0]) && !spell(s[0]).ok);
     const search = [it.n, ...castSpells.map(spellName), ...reqSpells.map(spellName), ...(it.r.f || [])].join(" ").toLowerCase();
-    return `<details class="craft-item" data-cl="${cl || 0}" data-q="${esc(search)}">
+    return `<details class="craft-item" data-cl="${cl || 0}" data-cap="${probs.length ? 0 : 1}" data-q="${esc(search)}">
       <summary>
         <img class="item-icon sm" src="img/items/craft/${esc(it.i)}.webp" alt="" loading="lazy">
-        <span class="ci-name">${esc(it.n)}${broken ? ` <span class="warn-txt" title="Spell without script in the Steam data">⚠</span>` : ""}</span>
+        <span class="ci-name">${esc(it.n)}${broken ? ` <span class="warn-txt" title="Spell without script in the Steam data">⚠</span>` : ""}${capBadge(probs)}</span>
         <span class="ci-cl">${cl ? "CL " + cl : "—"}</span>
         <span class="ci-price">${gp(it.w)}</span>
         <span class="ci-cost">${gp(it.w / 2)} · ${Math.round(it.w / 25).toLocaleString("en-US")} XP</span>
       </summary>
       <div class="ci-body">
+        ${capNote(probs)}
         <p class="ci-req"><b>Requirements:</b> ${reqHtml(it)}${cl ? ` <span class="tag">Caster level ${cl}</span>` : ""}</p>
         ${it.d ? `<p>${esc(it.d)}</p>` : ""}
         ${castSpells.length ? `<h4>${it.c === 1 || it.c === 2 ? "Spell" : "Spells it casts"}${it.ch ? ` <small>· ${it.ch > 1 ? it.ch + " charges" : it.ch === 1 ? "single use" : "uses per day"}</small>` : ""}</h4>
           <ul class="ci-spells">${castSpells.map(spellBlock).join("")}</ul>` : ""}
         ${reqSpells.length ? `<h4>Spells needed to craft it</h4><ul class="ci-spells">${reqSpells.map(spellBlock).join("")}</ul>` : ""}
         ${it.p && it.p.length ? `<h4>Game properties</h4><p class="ii-stats">${it.p.map((p) => esc(prettyProp(p))).join(" · ")}</p>` : ""}
-        <p class="ii-stats">Proto ${it.id}${it.slot ? " · Slot: " + esc(it.slot) : ""} · Price ${gp(it.w)} · Crafting: ${gp(it.w / 2)} and ${Math.round(it.w / 25).toLocaleString("en-US")} XP</p>
+        <p class="ii-stats">Proto ${it.id}${it.slot ? " · Slot: " + esc([...new Set(it.slot.split(/[\s\u000b]+/).filter(Boolean))].join(", ").replace(/_/g, " ")) : ""} · Price ${gp(it.w)} · Crafting: ${gp(it.w / 2)} and ${Math.round(it.w / 25).toLocaleString("en-US")} XP</p>
       </div>
     </details>`;
   }
@@ -96,8 +125,9 @@
     const spells = m.s ? m.s.map(nm).join(" and ") : m.o ? m.o.map(nm).join(" or ") : "";
     const search = [m.n, m.d, spells].join(" ").toLowerCase();
     const pre = m.pre != null && byId[m.pre] ? byId[m.pre].n : "";
-    return `<tr class="maa-row" data-cl="${m.cl || 0}" data-q="${esc(search)}">
-      <td><b>${esc(m.n)}</b>${m.amt && !/^\+\d$/.test(m.n) ? ` <small>(${m.amt})</small>` : ""}<br><small class="muted">${esc(m.d)}</small>
+    const probs = capProblems(m.cl || 0, 5, m.s || [], m.o || []);
+    return `<tr class="maa-row" data-cl="${m.cl || 0}" data-cap="${probs.length ? 0 : 1}" data-q="${esc(search)}">
+      <td><b>${esc(m.n)}</b>${capBadge(probs)}${m.amt && !/^\+\d$/.test(m.n) ? ` <small>(${m.amt})</small>` : ""}<br><small class="muted">${esc(m.d)}</small>
         ${(m.fl || []).map((f) => `<span class="tag">${esc(MAA_FLAGS[f] || f)}</span>`).join(" ")}</td>
       <td class="nowrap">${m.cl ? "CL " + m.cl : "—"}</td>
       <td>${spells ? esc(spells) : `<span class="muted">—</span>`}${m.a ? ` <span class="tag ability">${esc(cap(m.a))}</span>` : ""}${pre ? `<br><small>Needs ${esc(pre)} first</small>` : ""}</td>
@@ -137,11 +167,12 @@
         <h2>Craftable items <small>${D.items.length + D.maa.length} entries · from the game files</small></h2>
         <p>Everything the item creation window can make in the Steam edition, read from <code>rules/item_creation.mes</code>, <code>protos.tab</code> and the TemplePlus enhancement table.
         Crafting needs the feat, the caster level and every listed spell (known or prepared); it costs half the price in gold and 1/25 of the price in XP.
-        A caster level of “—” means only the feat's own minimum applies. ⚠ marks spells that have no script in the Steam data.</p>
-        <p class="note">${esc(cat.feat)} needs caster level ${cat.featCl}.${cat.featCl > 10 ? " The game's default level cap is 10, so raise it to take this feat." : ""}</p>
+        Entries marked “Above level 10” can't be made with the game's level 10 cap (caster level, feat or spell level too high). A caster level of “—” means only the feat's own minimum applies. ⚠ marks spells that have no script in the Steam data.</p>
+        <p class="note">${esc(cat.feat)} needs caster level ${cat.featCl}.${cat.featCl > 10 ? " That's above the level 10 cap, so nothing in this list can be crafted." : ""}</p>
         <div class="craft-filters">
           <input type="search" id="craft-q" placeholder="Search by item or spell…" value="${esc(params.get("q") || "")}">
           <label>Max caster level <input type="number" id="craft-cl" min="1" max="20" placeholder="any" value="${esc(params.get("cl") || "")}"></label>
+          <label><input type="checkbox" id="craft-cap"${params.get("cap") ? " checked" : ""}> Only craftable at level 10</label>
           <span id="craft-count" class="muted"></span>
         </div>
       </div>
@@ -150,14 +181,14 @@
   }
 
   function bind() {
-    const q = document.getElementById("craft-q"), cl = document.getElementById("craft-cl"), cnt = document.getElementById("craft-count");
+    const q = document.getElementById("craft-q"), cl = document.getElementById("craft-cl"), capBox = document.getElementById("craft-cap"), cnt = document.getElementById("craft-count");
     if (!q) return;
     const apply = () => {
       const text = q.value.trim().toLowerCase(), max = parseInt(cl.value, 10);
       let shown = 0, total = 0;
       document.querySelectorAll(".craft-item, .maa-row").forEach((el) => {
         total++;
-        const ok = (!text || el.dataset.q.includes(text)) && (!max || +el.dataset.cl <= max);
+        const ok = (!text || el.dataset.q.includes(text)) && (!max || +el.dataset.cl <= max) && (!capBox.checked || el.dataset.cap === "1");
         el.hidden = !ok;
         if (ok) shown++;
       });
@@ -165,6 +196,7 @@
     };
     q.addEventListener("input", apply);
     cl.addEventListener("input", apply);
+    capBox.addEventListener("change", apply);
     apply();
   }
 
