@@ -492,3 +492,6 @@ body.home::before { display: none; }
 .home-extra .craft-card { min-height: 0; }
 .tag.cap { background: rgba(122, 29, 18, .85); color: #f3e3c0; border-color: #5a140c; font-family: inherit; font-size: .72rem; vertical-align: middle; }
 .craft-filters input[type=checkbox] { accent-color: var(--blood); }
+.sort-btn { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; text-transform: inherit; letter-spacing: inherit; }
+.sort-btn:hover, .sort-btn.on { color: var(--blood); }
+.sort-btn i { font-style: normal; font-size: .8em; }

@@ -92,7 +92,7 @@
     const reqSpells = [...(it.r.s || []), ...(it.r.o || [])].filter((s) => !castSpells.includes(s));
     const broken = (it.sp || []).some((s) => spell(s[0]) && !spell(s[0]).ok);
     const search = [it.n, ...castSpells.map(spellName), ...reqSpells.map(spellName), ...(it.r.f || [])].join(" ").toLowerCase();
-    return `<details class="craft-item" data-cl="${cl || 0}" data-cap="${probs.length ? 0 : 1}" data-q="${esc(search)}">
+    return `<details class="craft-item sortable" data-n="${esc(it.n)}" data-w="${it.w}" data-cl="${cl || 0}" data-cap="${probs.length ? 0 : 1}" data-q="${esc(search)}">
       <summary>
         <img class="item-icon sm" src="img/items/craft/${esc(it.i)}.webp" alt="" loading="lazy">
         <span class="ci-name">${esc(it.n)}${broken ? ` <span class="warn-txt" title="Spell without script in the Steam data">⚠</span>` : ""}${capBadge(probs)}</span>
@@ -126,7 +126,7 @@
     const search = [m.n, m.d, spells].join(" ").toLowerCase();
     const pre = m.pre != null && byId[m.pre] ? byId[m.pre].n : "";
     const probs = capProblems(m.cl || 0, 5, m.s || [], m.o || []);
-    return `<tr class="maa-row" data-cl="${m.cl || 0}" data-cap="${probs.length ? 0 : 1}" data-q="${esc(search)}">
+    return `<tr class="maa-row sortable" data-n="${esc(m.n)}" data-w="${m.plus ? m.plus * 1e6 : m.gp || 0}" data-cl="${m.cl || 0}" data-cap="${probs.length ? 0 : 1}" data-q="${esc(search)}">
       <td><b>${esc(m.n)}</b>${capBadge(probs)}${m.amt && !/^\+\d$/.test(m.n) ? ` <small>(${m.amt})</small>` : ""}<br><small class="muted">${esc(m.d)}</small>
         ${(m.fl || []).map((f) => `<span class="tag">${esc(MAA_FLAGS[f] || f)}</span>`).join(" ")}</td>
       <td class="nowrap">${m.cl ? "CL " + m.cl : "—"}</td>
@@ -144,8 +144,8 @@
         Price: weapons 2,000 gp × (total bonus)², armor and shields 1,000 gp × (total bonus)², plus flat costs. Crafting costs half the price in gold and 1/25 of it in XP.</p>
       </div>
       ${groups.map(([k, title]) => `<div class="parchment"><h3>${title}</h3>
-        <table class="ledger maa"><thead><tr><th>Enhancement</th><th>Caster level</th><th>Spells / alignment</th><th>Cost</th></tr></thead>
-        <tbody>${all.filter((m) => m.k === k).map((m) => maaRow(m, byId)).join("")}</tbody></table></div>`).join("")}`;
+        <table class="ledger maa"><thead><tr><th>${sortBtn("n", "Enhancement")}</th><th>${sortBtn("cl", "Caster level")}</th><th>Spells / alignment</th><th>${sortBtn("w", "Cost")}</th></tr></thead>
+        <tbody class="sort-box">${all.filter((m) => m.k === k).map((m) => maaRow(m, byId)).join("")}</tbody></table></div>`).join("")}`;
   }
 
   function html(params) {
@@ -156,10 +156,10 @@
     let body;
     if (cat.c === "maa") body = maaHtml();
     else {
-      const items = D.items.filter((i) => i.c === cat.c).sort((a, b) => (casterLevel(a) || 0) - (casterLevel(b) || 0) || a.w - b.w || a.n.localeCompare(b.n));
+      const items = D.items.filter((i) => i.c === cat.c);
       body = `<div class="parchment">
-        <div class="craft-head"><span></span><span>Item</span><span>CL</span><span>Price</span><span>Crafting cost</span></div>
-        ${items.map(itemRow).join("")}
+        <div class="craft-head"><span></span><span>${sortBtn("n", "Item")}</span><span>${sortBtn("cl", "CL")}</span><span>${sortBtn("w", "Price")}</span><span>${sortBtn("w", "Crafting cost")}</span></div>
+        <div class="sort-box">${items.map(itemRow).join("")}</div>
       </div>`;
     }
     return `<p class="home-link"><a href="#/">← All parties</a></p>
@@ -180,7 +180,32 @@
       ${body}`;
   }
 
+  /* Column sorting: default by name (A→Z); clicking a header sorts by it, clicking again flips the order. Kept across tabs. */
+  let sort = { key: "n", dir: 1 };
+  const sortBtn = (key, label) => `<button type="button" class="sort-btn" data-sort="${key}">${label}<i></i></button>`;
+  function applySort() {
+    document.querySelectorAll(".sort-box").forEach((box) => {
+      const rows = [...box.querySelectorAll(":scope > .sortable")];
+      rows.sort((a, b) => {
+        const d = sort.key === "n" ? a.dataset.n.localeCompare(b.dataset.n, "en", { numeric: true })
+          : (+a.dataset[sort.key] - +b.dataset[sort.key]) || a.dataset.n.localeCompare(b.dataset.n, "en", { numeric: true });
+        return d * sort.dir;
+      });
+      rows.forEach((r) => box.appendChild(r));
+    });
+    document.querySelectorAll(".sort-btn").forEach((b) => {
+      const on = b.dataset.sort === sort.key;
+      b.classList.toggle("on", on);
+      b.querySelector("i").textContent = on ? (sort.dir > 0 ? " ▲" : " ▼") : "";
+    });
+  }
+
   function bind() {
+    document.querySelectorAll(".sort-btn").forEach((b) => b.addEventListener("click", () => {
+      sort = b.dataset.sort === sort.key ? { key: sort.key, dir: -sort.dir } : { key: b.dataset.sort, dir: 1 };
+      applySort();
+    }));
+    applySort();
     const q = document.getElementById("craft-q"), cl = document.getElementById("craft-cl"), capBox = document.getElementById("craft-cap"), cnt = document.getElementById("craft-count");
     if (!q) return;
     const apply = () => {
