@@ -18,7 +18,7 @@ window.PARTY_DATA["fragarach-scather"] = {
     ],
     next: [
       "Nothing left on this run. For a new game, pick another alignment's party from the home page.",
-      "If you replay with maxLevel raised in ToEE-setup.ini, the level guides go up to 15.",
+      "The guides stop at level 10, the cap this run was played at.",
     ],
   },
   records: {
