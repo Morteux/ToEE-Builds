@@ -125,7 +125,7 @@ window.PARTY_DATA["fragarach-scather"] = {
     ],
     warnings: [
       "Never put both swords on one character (two-weapon fighting with both is linked to freezes).",
-      "Known freeze: the swords' counter-attack against fire-shielded enemies (salamanders, fire temple, Fire Node). Swap to a backup weapon there.",
+      "Old versions froze when the swords counter-attacked fire-shielded enemies. Tested on the Steam edition: no freeze, keep the swords out in the Fire Temple and the Fire Node.",
       "Fragarach hurts Lawful and Neutral wielders. Keep it away from Wunther (Neutral Good is fine per the module, but test with a save).",
     ],
   },
@@ -141,7 +141,7 @@ window.PARTY_DATA["fragarach-scather"] = {
       { title: "Dungeon Level 1: the Earth Temple",
         detail: "Romag's temple. Either clear it or play the temples against each other with the matching robes (you carry all four)." },
       { title: "Dungeon Level 2: Water, Air and Fire temples",
-        detail: "Belsornig (Water), Kelno (Air) and Alrrem (Fire). Each priest offers quests against the others; finish them or kill them. Remember the swords' freeze against fire-shielded enemies in the Fire Temple: swap weapons there." },
+        detail: "Belsornig (Water), Kelno (Air) and Alrrem (Fire). Each priest offers quests against the others; finish them or kill them." },
       { title: "Dungeon Level 3: the Orb of Golden Death",
         detail: "Kill Scorrp (area #4) for Wonnilon's Repeating Light Crossbow +1: Yuu's final weapon. Loot the Orb of Golden Death (area #8). Don't let its carrier talk to the old woman on the Locked Level: they can be turned into her thrall. Grab the Arcane Scroll of Gust of Wind from the chest at #14 too." },
       { title: "Dungeon Level 4: the Greater Temple and Hedrack",
@@ -157,7 +157,6 @@ window.PARTY_DATA["fragarach-scather"] = {
     ],
     warnings: [
       "Picking her pillar of platinum or just refusing her without a fight only banishes her for 66 years.",
-      "Fire-shielded enemies + Fragarach/Scather counter-attack = known freeze. Fire Temple and Fire Node: use backup weapons.",
     ],
   },
   ],
