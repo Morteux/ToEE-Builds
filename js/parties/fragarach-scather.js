@@ -48,7 +48,7 @@ window.PARTY_DATA["fragarach-scather"] = {
     ],
   },
   notes: [
-    "Steam edition, level cap: level 10, and XP freezes at 45,000. The guides stop there.",
+    "Steam edition, level cap: the default is level 10 and XP freezes at 45,000. To keep going, quit the game and set maxLevel=15 (or 20) in the [TPlite] section of ToEE-setup.ini, in the game folder. Players on the Steam forums report it works, though one says XP didn't resume on an old save: test it with a copy first. The guides here stop at level 10.",
     "Steam edition, XP: experience is split among everyone in the party, NPC followers included. Five PCs and no followers is what the game is balanced around.",
     "Steam edition, missing spells: some D&D spells have no script in the game files (Flame Blade, Bless Weapon, Shield Other, Spell Immunity and others): the guides only suggest spells that exist.",
     "Fragarach and Scather always hit: attack penalties don't matter for Ignis and Alexia, so tower shields and maximum Power Attack are free.",
